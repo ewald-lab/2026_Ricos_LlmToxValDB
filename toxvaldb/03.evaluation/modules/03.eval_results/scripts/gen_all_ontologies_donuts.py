@@ -113,6 +113,12 @@ def iter_json_object_items(path: Path):
                 buffer += chunk
                 continue
             buffer = buffer[idx:].lstrip()
+            # A chunk can end right after the key: read on before looking for the colon.
+            while not buffer:
+                chunk = handle.read(1024 * 1024)
+                if not chunk:
+                    break
+                buffer = chunk.lstrip()
             if not buffer.startswith(":"):
                 raise ValueError("Expected ':' after JSON object key")
             buffer = buffer[1:].lstrip()
@@ -124,9 +130,16 @@ def iter_json_object_items(path: Path):
                     chunk = handle.read(1024 * 1024)
                     if not chunk:
                         raise
-                    buffer += chunk
+                    # raw_decode does not skip whitespace left at the start by a chunk boundary.
+                    buffer = (buffer + chunk).lstrip()
             yield key, value
             buffer = buffer[idx:].lstrip()
+            # A chunk can end right after the value: read on before looking for the comma.
+            while not buffer:
+                chunk = handle.read(1024 * 1024)
+                if not chunk:
+                    break
+                buffer = chunk.lstrip()
             if buffer.startswith(","):
                 buffer = buffer[1:]
             elif buffer.startswith("}"):
