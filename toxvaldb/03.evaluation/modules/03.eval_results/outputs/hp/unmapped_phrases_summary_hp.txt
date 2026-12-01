@@ -1,0 +1,71 @@
+UNMAPPED PHRASE QUALITATIVE SUMMARY (HP)
+Total phrases: 15586 | Mapped: 15366 (98.59%) | Unmapped: 220 (1.41%)
+
+=== Category: Other Unmapped Endpoint (167 phrases, 75.9%) ===
+   1. fibrosis
+   2. altered organ weights
+   3. death
+   4. changes in litter size and weights
+   5. clinically sick
+   6. deaths
+   7. focal fibrosis
+   8. discharge
+   9. altered gross pathology parameters
+  10. harderian gland porphyrin deposition
+  11. fibroblastic proliferation
+  12. zona reticularis atrophy
+  13. zona fasciculata atrophy
+  14. lowered food consumption
+  15. flocculent precipitate
+  16. accumulation of secretory products in harderian glands
+  17. adventitial cell
+  18. increased severity of porphyrin deposits in harderian glands
+  19. atrophy parameters
+  20. hypertrophy harderian gland system effect
+
+=== Category: Molecular / Enzyme Assay Endpoint (39 phrases, 17.7%) ===
+   1. cell(s): receptor site binding capacity
+   2. genetics: altered interleukin 12a mrna
+   3. genetics: altered interleukin 4 mrna
+   4. genetics: altered metallothionein-ii mrna
+   5. genetics: insl3 mrna
+   6. genetics: altered insl3 mrna
+   7. genetics: altered calmodulin mrna
+   8. genetics: altered nuclear factor erythroid 2-related factor mrna
+   9. genetics: altered cytochrome p450 4a14 mrna
+  10. genetics: ugt1a1 mrna
+  11. genetics: altered c-fos mrna
+  12. genetics: altered abc transporter c family member 3 mrna
+  13. genetics: altered homeobox A7 mRNA
+  14. genetics: translocator protein mrna
+  15. genetics: altered dopamine transporter mrna
+  16. genetics: altered actin mrna
+  17. genetics: androgen receptor mrna
+  18. genetics: altered egfr mrna
+  19. genetics: gap junction alpha-1 protein mrna
+  20. genetics: insulin-like growth factor 1 mrna
+
+=== Category: Generic / Vague Description (6 phrases, 2.7%) ===
+   1. altered organ weight
+   2. regeneration
+   3. effect on harderian gland function
+   4. effect on peyer's patch
+   5. histopathology: non-neoplastic
+   6. effect on mono
+
+=== Category: Administrative / Text Noise (5 phrases, 2.3%) ===
+   1. -
+   2. na
+   3. f1:
+   4. p0:
+   5. f2:
+
+=== Category: Negative / Normal Clinical Finding (3 phrases, 1.4%) ===
+   1. altered body weight and weight gain: normal
+   2. abnormal perineum morphology
+   3. abnormal peyer's patch epithelium morphology
+
+=== Category: Pharmacokinetic / Exposure Parameter (0 phrases, 0.0%) ===
+
+=== Category: Study Metadata / Text Block Artifact (0 phrases, 0.0%) ===
+

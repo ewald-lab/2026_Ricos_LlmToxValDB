@@ -1,0 +1,111 @@
+UNMAPPED PHRASE QUALITATIVE SUMMARY (HPATH)
+Total phrases: 15586 | Mapped: 9400 (60.31%) | Unmapped: 6186 (39.69%)
+
+=== Category: Other Unmapped Endpoint (5292 phrases, 85.5%) ===
+   1. neurobehavioral effects
+   2. respiratory system effect
+   3. gastrointestinal system effect
+   4. neurological system effect
+   5. reduced weight
+   6. neurological effects
+   7. endocrine system effect
+   8. inhibition of brain acetylcholinesterase
+   9. gastric irritation
+  10. inhibition of erythrocyte and brain acetylcholinesterase
+  11. hemolytic anemia
+  12. altered neurological parameters
+  13. lethargy
+  14. decrease in body weight gain
+  15. decrease in thyroid hormone levels
+  16. inhibition of cholinesterase
+  17. increase in the blood glucose levels
+  18. neurotoxic effects (pain sensitivity behavior and rotarod performance)
+  19. decreased hematocrit
+  20. adrenal system effect
+
+=== Category: Molecular / Enzyme Assay Endpoint (410 phrases, 6.6%) ===
+   1. increased serum alkaline phosphatase
+   2. increased B-glucuronidase activity in lung tissue and/or BALF
+   3. increased ALP activity in lung tissue and/or BALF
+   4. neurological: decreased rbc ache activity
+   5. altered serum activities of glutamic-pyruvic transaminase
+   6. altered serum activities of alkaline phosphatase
+   7. increased serum glutamic pyruvic transaminase and alkaline phosphatase enzyme levels
+   8. altered dopamine receptor (caudate-putamen) binding
+   9. hypoactivity
+  10. overactivity
+  11. hyperactivity
+  12. increased circulating alanine transaminase level
+  13. elevated serum glutamic-pyruvic transaminase levels
+  14. decreased activity
+  15. altered plasma alkaline phosphatase activities
+  16. increased circulating alkaline phosphatase level
+  17. underactivity
+  18. increased circulating aspartate transaminase level
+  19. elevated hepatic transaminase
+  20. higher alkaline phosphatase activity
+
+=== Category: Negative / Normal Clinical Finding (316 phrases, 5.1%) ===
+   1. abnormal posture
+   2. abnormal survival
+   3. abnormal skin coloration
+   4. abnormal respiration
+   5. abnormal respiratory sounds
+   6. abnormal hemopoiesis
+   7. abnormalities in the st wave
+   8. abnormal t wave
+   9. abnormal qrs complex
+  10. abnormal quietness
+  11. abnormal gait
+  12. abnormal heartbeat
+  13. abnormal food intake
+  14. abnormal body weight
+  15. abnormal prothrombin time
+  16. abnormal hemoglobin concentration
+  17. abnormal circulating glucose level
+  18. clinical signs: abnormal breathing pattern
+  19. clinical signs: abnormal gait
+  20. mortality: abnormal survival
+
+=== Category: Generic / Vague Description (154 phrases, 2.5%) ===
+   1. effect on hepatic system
+   2. effect on gastrointestinal system
+   3. effect on lung system
+   4. effect on lymph nodes system
+   5. effect on neuropathology
+   6. effect on clinical signs parameters
+   7. effect on piloerection
+   8. effect on spleen system effect
+   9. effect on mandibular lymph nodes system effect
+  10. effect on mesenteric lymph nodes system effect
+  11. effect on mammary development changes system effect
+  12. effect on fat infiltration of the femur system effect
+  13. effect on prostate atrophy system effect
+  14. effect on testicular atrophy system effect
+  15. effect on liver system
+  16. effect on liver weight
+  17. effect on cytoplasmic vacuolization in adrenal glands system effect
+  18. effect on uterus glandular development changes system effect
+  19. effect on thymus weight
+  20. effect on adrenal weight
+
+=== Category: Pharmacokinetic / Exposure Parameter (8 phrases, 0.1%) ===
+   1. altered limited systemic exposure
+   2. altered toxicokinetics: auc
+   3. decreased creatinine clearance
+   4. altered creatinine clearance
+   5. plasma: altered very low density lipoprotein (vldl) half-life
+   6. plasma: cholesterol clearance, hdl
+   7. altered half-life parameters
+   8. urinary: altered kidney creatinine clearance
+
+=== Category: Administrative / Text Noise (6 phrases, 0.1%) ===
+   1. -
+   2. na
+   3. hd
+   4. p0:
+   5. f2:
+   6. f1:
+
+=== Category: Study Metadata / Text Block Artifact (0 phrases, 0.0%) ===
+

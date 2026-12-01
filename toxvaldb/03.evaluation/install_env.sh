@@ -1,7 +1,8 @@
 #!/bin/bash
 
 # Environment for evaluation and RAG analysis
-uv venv env-evaluation --python=python3.12
+# uv-managed Python: compute nodes do not have the login node's /usr/bin/python3.12
+uv venv env-evaluation --python=3.12 --managed-python
 source env-evaluation/bin/activate
 uv pip install --no-cache -r requirements.txt
 python -m ipykernel install --user --name=env-evaluation --display-name "Python (env-evaluation)"

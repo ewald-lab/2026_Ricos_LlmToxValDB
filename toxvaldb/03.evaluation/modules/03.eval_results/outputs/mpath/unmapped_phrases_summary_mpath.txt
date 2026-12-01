@@ -1,0 +1,114 @@
+UNMAPPED PHRASE QUALITATIVE SUMMARY (MPATH)
+Total phrases: 15586 | Mapped: 9025 (57.90%) | Unmapped: 6561 (42.10%)
+
+=== Category: Other Unmapped Endpoint (5571 phrases, 84.9%) ===
+   1. respiratory system effect
+   2. neurological effects
+   3. neurological system effect
+   4. neurobehavioral effects
+   5. increased sorbitol dehydrogenase
+   6. gastrointestinal system effect
+   7. endocrine system effect
+   8. inhibition of erythrocyte and brain acetylcholinesterase
+   9. inhibition of brain acetylcholinesterase
+  10. altered neurological parameters
+  11. decreased renal function
+  12. lethargy
+  13. slow respiration
+  14. decreased hematocrit
+  15. inhibition of cholinesterase
+  16. decrease in thyroid hormone levels
+  17. increase in the blood glucose levels
+  18. adrenal system effect
+  19. neurotoxic effects (pain sensitivity behavior and rotarod performance)
+  20. ataxia
+
+=== Category: Molecular / Enzyme Assay Endpoint (420 phrases, 6.4%) ===
+   1. increased serum alkaline phosphatase
+   2. increased B-glucuronidase activity in lung tissue and/or BALF
+   3. neurological: decreased rbc ache activity
+   4. increased ALP activity in lung tissue and/or BALF
+   5. increased AP activity in lung tissue and/or BALF
+   6. altered serum activities of alkaline phosphatase
+   7. altered serum activities of glutamic-pyruvic transaminase
+   8. increased serum glutamic pyruvic transaminase and alkaline phosphatase enzyme levels
+   9. altered dopamine receptor (caudate-putamen) binding
+  10. hypoactivity
+  11. overactivity
+  12. hyperactivity
+  13. increased circulating alanine transaminase level
+  14. elevated serum glutamic-pyruvic transaminase levels
+  15. decreased activity
+  16. underactivity
+  17. altered plasma alkaline phosphatase activities
+  18. increased circulating alkaline phosphatase level
+  19. increased circulating aspartate transaminase level
+  20. suppression of pre-ACTH cortisol activity
+
+=== Category: Negative / Normal Clinical Finding (400 phrases, 6.1%) ===
+   1. abnormal coat appearance
+   2. abnormal survival
+   3. abnormal bone marrow morphology
+   4. abnormal skin appearance
+   5. abnormal respiration
+   6. abnormal lymph node morphology
+   7. abnormal respiratory sounds
+   8. abnormal oral mucosa morphology
+   9. abnormal mammary gland morphology
+  10. abnormal ovarian follicle morphology
+  11. abnormal blood ion concentration
+  12. abnormal liver morphology
+  13. abnormalities in the st wave
+  14. abnormal t wave
+  15. abnormal gait
+  16. abnormal nasal mucosa morphology
+  17. abnormal quietness
+  18. abnormal qrs complex
+  19. abnormal food intake
+  20. abnormal body weight
+
+=== Category: Generic / Vague Description (153 phrases, 2.3%) ===
+   1. effect on gastrointestinal system
+   2. effect on hepatic system
+   3. effect on lung system
+   4. effect on neuropathology
+   5. effect on nasal epithelium system
+   6. effect on clinical signs parameters
+   7. effect on piloerection
+   8. effect on mandibular lymph nodes system effect
+   9. effect on mesenteric lymph nodes system effect
+  10. effect on ovaries system effect
+  11. effect on mortality parameters
+  12. effect on harderian gland function
+  13. effect on cervix system
+  14. effect on pancreas system
+  15. effect on larynx system
+  16. effect on uterus system
+  17. effect on lymph node system
+  18. effect on vomiting
+  19. effect on soft stool
+  20. effect on adrenal system effect
+
+=== Category: Pharmacokinetic / Exposure Parameter (11 phrases, 0.2%) ===
+   1. altered limited systemic exposure
+   2. altered toxicokinetics: auc
+   3. decreased creatinine clearance
+   4. altered creatinine clearance
+   5. plasma: altered very low density lipoprotein (vldl) half-life
+   6. plasma: cholesterol clearance, hdl
+   7. altered half-life parameters
+   8. plasma: altered very low density lipoprotein (vldl) clearance
+   9. urinary: altered kidney creatinine clearance
+  10. urinary: altered kidney creatinine clearance, corrected
+  11. altered systemic exposure
+
+=== Category: Administrative / Text Noise (6 phrases, 0.1%) ===
+   1. -
+   2. na
+   3. hd
+   4. f1:
+   5. f2:
+   6. p0:
+
+=== Category: Study Metadata / Text Block Artifact (0 phrases, 0.0%) ===
+

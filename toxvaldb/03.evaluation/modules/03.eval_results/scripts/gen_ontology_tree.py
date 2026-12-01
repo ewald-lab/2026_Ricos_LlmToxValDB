@@ -28,11 +28,20 @@ import networkx as nx
 import rdflib
 from rdflib.namespace import RDFS
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from eval_results import log_ontology_version  # noqa: E402
+
 
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--json_file", required=True, type=Path)
-    p.add_argument("--owl_file", required=True, type=Path)
+    p.add_argument("--owl_file", required=True, type=str,
+                   help="Path to a local ontology file, or a URL to fetch it from")
+    p.add_argument("--ontology_format", default="turtle",
+                   help="rdflib format hint for --owl_file (e.g. 'xml' for OWL files served from a URL)")
     p.add_argument("--output_dir", required=True, type=Path)
     p.add_argument("--root_term", default="mammalian phenotype")
     p.add_argument(
@@ -44,10 +53,11 @@ def parse_args() -> argparse.Namespace:
     return p.parse_args()
 
 
-def build_ontology_graph(owl_file: Path):
+def build_ontology_graph(owl_file: str, ontology_format: str = "turtle"):
     print(f"Parsing ontology: {owl_file}", flush=True)
     g = rdflib.Graph()
-    g.parse(str(owl_file), format="turtle")
+    g.parse(owl_file, format=ontology_format)
+    log_ontology_version(g)
 
     G = nx.DiGraph()
     name_to_uri = {}
@@ -209,7 +219,7 @@ def run_ontology_tree(json_file, G, name_to_uri, uri_to_name,
 def main():
     args = parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    G, name_to_uri, uri_to_name = build_ontology_graph(args.owl_file)
+    G, name_to_uri, uri_to_name = build_ontology_graph(args.owl_file, args.ontology_format)
     run_ontology_tree(args.json_file, G, name_to_uri, uri_to_name,
                       args.root_term, args.threshold, args.output_dir)
     print("\nDone!", flush=True)

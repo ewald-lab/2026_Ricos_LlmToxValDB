@@ -1,0 +1,108 @@
+UNMAPPED PHRASE QUALITATIVE SUMMARY (DOID)
+Total phrases: 15586 | Mapped: 11910 (76.41%) | Unmapped: 3676 (23.59%)
+
+=== Category: Other Unmapped Endpoint (3132 phrases, 85.2%) ===
+   1. renal tubular regeneration
+   2. inhibition of cholinesterase
+   3. enzyme release consistent with cell membrane damage and tissue injury
+   4. centrilobular vacuolization
+   5. reduced weight
+   6. hepatocyte hypertrophy
+   7. renal tubule regeneration
+   8. inhibition of brain acetylcholinesterase
+   9. inhibition of erythrocyte and brain acetylcholinesterase
+  10. prone body posture
+  11. slow respiration
+  12. hepatocyte necrosis
+  13. liver cell polymorphisms
+  14. neurotoxic effects (pain sensitivity behavior and rotarod performance)
+  15. weight parameters
+  16. necrotic lesions
+  17. mortality parameters
+  18. fetotoxicity
+  19. bilateral extra lumbar ribs
+  20. mucosal thickening
+
+=== Category: Molecular / Enzyme Assay Endpoint (304 phrases, 8.3%) ===
+   1. increased serum alkaline phosphatase
+   2. increased B-glucuronidase activity in lung tissue and/or BALF
+   3. neurological: decreased rbc ache activity
+   4. increased AP activity in lung tissue and/or BALF
+   5. increased ALP activity in lung tissue and/or BALF
+   6. altered dopamine receptor (caudate-putamen) binding
+   7. hypoactivity
+   8. decreased activity
+   9. hyperactivity
+  10. underactivity
+  11. elevated serum glutamic-pyruvic transaminase levels
+  12. increased circulating alkaline phosphatase level
+  13. higher alkaline phosphatase activity
+  14. alkaline phosphatase increased
+  15. decreased circulating alanine transaminase level
+  16. decreased circulating aspartate transaminase level
+  17. broncho-alveolar lavage: interleukin-6
+  18. clinical signs: hypoactivity
+  19. behaviour: hypoactivity
+  20. regulation of succinate dehydrogenase activity
+
+=== Category: Negative / Normal Clinical Finding (166 phrases, 4.5%) ===
+   1. abnormal cervical ribs
+   2. abnormal posture
+   3. abnormal survival
+   4. abnormal coat appearance
+   5. abnormal body weight
+   6. abnormal renal tubule morphology
+   7. abnormal cyst
+   8. mortality: abnormal survival
+   9. clinical signs: abnormal gait
+  10. abnormal kupffer cell morphology
+  11. abnormal circulating testosterone level
+  12. clinical signs: abnormal coat appearance
+  13. clinical signs: abnormal susceptibility to parasitic infection
+  14. histopathology: non-neoplastic abnormal alveolar macrophage number
+  15. abnormal circulating enzyme level
+  16. abnormal circulating cholesterol level
+  17. gross pathology: abnormal forestomach morphology
+  18. histopathology: non-neoplastic abnormal cell nucleus morphology
+  19. abnormal circulating lipase level
+  20. abnormal Peyer's patch epithelium morphology
+
+=== Category: Generic / Vague Description (63 phrases, 1.7%) ===
+   1. altered organ weight
+   2. effect on clinical signs parameters
+   3. effect on piloerection
+   4. effect on scaling
+   5. effect on edema
+   6. regeneration
+   7. effect on cytoplasmic vacuolization in adrenal glands system effect
+   8. effect on mortality parameters
+   9. effect on liver weight
+  10. effect on harderian gland function
+  11. effect on basophilic medullary tubules in the kidneys
+  12. effect on vomiting
+  13. effect on salivation
+  14. effect on liver weight change
+  15. effect on heart weight change
+  16. effect on pigmented macrophages
+  17. effect on multinucleated macrophages
+  18. effect on mortality
+  19. effect on clinical observations parameters
+  20. effect on harderian glands system effect
+
+=== Category: Administrative / Text Noise (6 phrases, 0.2%) ===
+   1. -
+   2. na
+   3. hd
+   4. p0:
+   5. f1:
+   6. f2:
+
+=== Category: Pharmacokinetic / Exposure Parameter (5 phrases, 0.1%) ===
+   1. altered limited systemic exposure
+   2. plasma: altered very low density lipoprotein (vldl) half-life
+   3. altered half-life parameters
+   4. plasma: cholesterol clearance, hdl
+   5. altered systemic exposure
+
+=== Category: Study Metadata / Text Block Artifact (0 phrases, 0.0%) ===
+

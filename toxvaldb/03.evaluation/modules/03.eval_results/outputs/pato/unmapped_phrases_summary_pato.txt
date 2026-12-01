@@ -1,0 +1,108 @@
+UNMAPPED PHRASE QUALITATIVE SUMMARY (PATO)
+Total phrases: 15586 | Mapped: 9508 (61.00%) | Unmapped: 6078 (39.00%)
+
+=== Category: Other Unmapped Endpoint (5385 phrases, 88.6%) ===
+   1. hepatic system effect
+   2. gastrointestinal system effect
+   3. respiratory system effect
+   4. musculoskeletal system effect
+   5. forestomach hyperplasia
+   6. renal system effect
+   7. increased sorbitol dehydrogenase
+   8. hepatocyte hypertrophy
+   9. nephropathy
+  10. centrilobular vacuolization
+  11. renal tubular regeneration
+  12. neurobehavioral effects
+  13. renal tubule regeneration
+  14. neurological effects
+  15. endocrine system effect
+  16. decreased humoral immunity
+  17. hemolytic anemia
+  18. inhibition of brain acetylcholinesterase
+  19. inhibition of erythrocyte and brain acetylcholinesterase
+  20. gastric irritation
+
+=== Category: Molecular / Enzyme Assay Endpoint (268 phrases, 4.4%) ===
+   1. increased serum alkaline phosphatase
+   2. neurological: decreased rbc ache activity
+   3. increased AP activity in lung tissue and/or BALF
+   4. increased ALP activity in lung tissue and/or BALF
+   5. increased B-glucuronidase activity in lung tissue and/or BALF
+   6. altered serum activities of alkaline phosphatase
+   7. altered serum activities of glutamic-pyruvic transaminase
+   8. increased serum glutamic pyruvic transaminase and alkaline phosphatase enzyme levels
+   9. increased circulating alanine transaminase level
+  10. elevated serum glutamic-pyruvic transaminase levels
+  11. hyperactivity
+  12. decreased activity
+  13. altered plasma alkaline phosphatase activities
+  14. increased circulating alkaline phosphatase level
+  15. increased circulating aspartate transaminase level
+  16. elevated hepatic transaminase
+  17. higher alkaline phosphatase activity
+  18. alkaline phosphatase increased
+  19. decreased circulating alanine transaminase level
+  20. altered secretory activity in mammary glands
+
+=== Category: Generic / Vague Description (212 phrases, 3.5%) ===
+   1. effect on renal system
+   2. effect on hepatic system
+   3. effect on gastrointestinal system
+   4. effect on lung system
+   5. effect on lymph nodes system
+   6. effect on nasal epithelium system
+   7. effect on visible blood vessels
+   8. effect on spleen system effect
+   9. effect on clinical signs parameters
+  10. effect on piloerection
+  11. effect on mandibular lymph nodes system effect
+  12. effect on mesenteric lymph nodes system effect
+  13. effect on ovaries system effect
+  14. effect on kidneys system effect
+  15. effect on edema
+  16. regeneration
+  17. effect on small adrenal glands system effect
+  18. effect on small thymuses system effect
+  19. effect on focal cardiac nodules of the atrioventricular valve system effect
+  20. effect on spleen nodule system effect
+
+=== Category: Negative / Normal Clinical Finding (202 phrases, 3.3%) ===
+   1. abnormal cervical ribs
+   2. abnormal hemopoiesis
+   3. abnormal ovarian follicle morphology
+   4. abnormal snout morphology
+   5. abnormal heartbeat
+   6. abnormal food intake
+   7. abnormal rectum morphology
+   8. abnormal prothrombin time
+   9. abnormal bowman capsule morphology
+  10. abnormal circulating glucose level
+  11. abnormal hemoglobin concentration
+  12. clinical signs: abnormal breathing pattern
+  13. clinical signs: abnormal gait
+  14. abnormal circulating testosterone level
+  15. abnormal circulating metabolite concentration
+  16. clinical signs: abnormal defecation
+  17. histopathology: non-neoplastic abnormal estrous cycle
+  18. clinical signs: abnormal estrous cycle
+  19. clinical signs: abnormality of the eye
+  20. abnormal blood coagulation
+
+=== Category: Administrative / Text Noise (6 phrases, 0.1%) ===
+   1. -
+   2. na
+   3. hd
+   4. p0:
+   5. f1:
+   6. f2:
+
+=== Category: Pharmacokinetic / Exposure Parameter (5 phrases, 0.1%) ===
+   1. altered limited systemic exposure
+   2. decreased creatinine clearance
+   3. plasma: altered very low density lipoprotein (vldl) half-life
+   4. plasma: cholesterol clearance, hdl
+   5. altered systemic exposure
+
+=== Category: Study Metadata / Text Block Artifact (0 phrases, 0.0%) ===
+

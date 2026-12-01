@@ -20,11 +20,15 @@ else
     REPO_ROOT="$(cd "${SCRIPT_DIR}/../../../../" && pwd)"
 fi
 
+# The mp source, format and root term come from toxvaldb/config/ontologies.json.
+source "${REPO_ROOT}/config/ontologies.sh" || exit 1
+ontology_config mp || exit 1
+
 OUTPUT_DIR="${REPO_ROOT}/03.evaluation/modules/03.eval_results/outputs"
 MP_FIGURES_DIR="${OUTPUT_DIR}/mp"
 MODEL="Qwen3.6-35B-A3B-FP8"
 MP_INPUT="${REPO_ROOT}/01.hipo/modules/00.hipo_toxvaldb/outputs/ToxValDB_Classified_mp_${MODEL}.csv"
-MP_OWL="${REPO_ROOT}/00.data_preparation/modules/02.prepare_ontologies/inputs/owl_files/mp.ttl"
+MP_OWL="${ONTOLOGY_FILE}"
 MP_JSON="${REPO_ROOT}/01.hipo/modules/00.hipo_toxvaldb/outputs/ToxValDB_Reasoning_mp_${MODEL}.json"
 
 source "${REPO_ROOT}/03.evaluation/env-evaluation/bin/activate"
@@ -41,8 +45,9 @@ if [ ! -s "${MP_FIGURES_DIR}/year_depth_stats.csv" ]; then
         --input_file  "${MP_INPUT}" \
         --json_file   "${MP_JSON}" \
         --owl_file    "${MP_OWL}" \
+        --ontology_format "${ONTOLOGY_FORMAT}" \
         --output_dir  "${MP_FIGURES_DIR}" \
-        --root_term   "mammalian phenotype" \
+        --root_term   "${ONTOLOGY_ROOT_TERM}" \
         --threshold   500 \
         --depth_only
 fi

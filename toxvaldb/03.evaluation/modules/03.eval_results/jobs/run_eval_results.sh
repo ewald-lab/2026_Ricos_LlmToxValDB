@@ -6,7 +6,7 @@
 #SBATCH --nodes=1
 #SBATCH --mem=150G
 #SBATCH -J "eval_results"
-#SBATCH --array=0
+#SBATCH --array=0-13
 #SBATCH -o "logs/out_eval_results_%A_%a.out"
 #SBATCH -e "logs/err_eval_results_%A_%a.err"
 
@@ -23,31 +23,31 @@ else
     REPO_ROOT="$(cd "${SCRIPT_DIR}/../../../../" && pwd)"
 fi
 
-ONTOLOGIES=("mp" "aop" "txpo" "hpath" "hp")
-ROOT_TERMS=(
-    "mammalian phenotype"
-    "adverse outcome pathway"
-    "toxic course"
-    "morphologic change"
-    "phenotypic abnormality"
-)
-TREE_MIN_CASES=(500 100 500 500 500)
+# The ontology source, format, root term and tree threshold come from
+# toxvaldb/config/ontologies.json. The array index follows the registry order
+# (the job log prints the index map), so every registry ontology is evaluated:
+#   sbatch --array=0-13 run_eval_results.sh
+#
+# Optional environment overrides:
+#   MAPPING_DIR  where the ToxValDB_Classified_*.csv and ToxValDB_Reasoning_*.json files live
+#   OUTPUT_DIR   parent of the per-ontology output folders
+source "${REPO_ROOT}/config/ontologies.sh" || exit 1
 
 TASK_ID="${SLURM_ARRAY_TASK_ID:-0}"
-ONTOLOGY="${ONTOLOGIES[$TASK_ID]}"
-ROOT_TERM="${ROOT_TERMS[$TASK_ID]}"
-TREE_MIN_CASE="${TREE_MIN_CASES[$TASK_ID]}"
+ontology_by_index "${TASK_ID}" || exit 1
 
-if [ -z "${ONTOLOGY}" ] || [ -z "${ROOT_TERM}" ] || [ -z "${TREE_MIN_CASE}" ]; then
-    echo "ERROR: Invalid SLURM_ARRAY_TASK_ID='${TASK_ID}'." >&2
-    exit 1
-fi
+ONTOLOGY="${ONTOLOGY_ID}"
+ROOT_TERM="${ONTOLOGY_ROOT_TERM}"
+TREE_MIN_CASE="${ONTOLOGY_TREE_MIN_CASES}"
+OWL_FILE="${ONTOLOGY_FILE}"
 
-INPUT_FILE="${REPO_ROOT}/01.hipo/modules/00.hipo_toxvaldb/outputs/ToxValDB_Classified_${ONTOLOGY}_Qwen3.6-35B-A3B-FP8.csv"
-OWL_FILE="${REPO_ROOT}/00.data_preparation/modules/02.prepare_ontologies/inputs/owl_files/${ONTOLOGY}.ttl"
-JSON_FILE="${REPO_ROOT}/01.hipo/modules/00.hipo_toxvaldb/outputs/ToxValDB_Reasoning_${ONTOLOGY}_Qwen3.6-35B-A3B-FP8.json"
-ONTOLOGY_DB="${REPO_ROOT}/00.data_preparation/modules/02.prepare_ontologies/outputs/qwen/${ONTOLOGY}.db"
-FIGURES_DIR="${REPO_ROOT}/03.evaluation/modules/03.eval_results/outputs/${ONTOLOGY}"
+MAPPING_DIR="${MAPPING_DIR:-${REPO_ROOT}/01.hipo/modules/00.hipo_toxvaldb/outputs}"
+OUTPUT_DIR="${OUTPUT_DIR:-${REPO_ROOT}/03.evaluation/modules/03.eval_results/outputs}"
+INPUT_FILE="${MAPPING_DIR}/ToxValDB_Classified_${ONTOLOGY}_Qwen3.6-35B-A3B-FP8.csv"
+JSON_FILE="${MAPPING_DIR}/ToxValDB_Reasoning_${ONTOLOGY}_Qwen3.6-35B-A3B-FP8.json"
+ONTOLOGY_DB_ROOT="$(ontology_db_root "${REPO_ROOT}/00.data_preparation/modules/02.prepare_ontologies")" || exit 1
+ONTOLOGY_DB="${ONTOLOGY_DB_ROOT}/qwen/${ONTOLOGY}.db"
+FIGURES_DIR="${OUTPUT_DIR}/${ONTOLOGY}"
 
 source "${REPO_ROOT}/03.evaluation/env-evaluation/bin/activate"
 
@@ -55,10 +55,10 @@ mkdir -p "${FIGURES_DIR}"
 
 echo "=== Evaluating results for ontology '${ONTOLOGY}' ==="
 echo "  Array task : ${TASK_ID}"
-echo "  Root term  : ${ROOT_TERM}"
+ontology_echo_index_map
+ontology_echo_config
 echo "  Input CSV  : ${INPUT_FILE}"
 echo "  JSON       : ${JSON_FILE}"
-echo "  OWL        : ${OWL_FILE}"
 echo "  DB         : ${ONTOLOGY_DB}"
 echo "  Output dir : ${FIGURES_DIR}"
 echo "  Tree min cases: ${TREE_MIN_CASE}"
@@ -70,6 +70,7 @@ else
         --input_file  "${INPUT_FILE}" \
         --json_file   "${JSON_FILE}" \
         --owl_file    "${OWL_FILE}" \
+        --ontology_format "${ONTOLOGY_FORMAT}" \
         --output_dir  "${FIGURES_DIR}" \
         --root_term   "${ROOT_TERM}" \
         --threshold   500 \
@@ -105,6 +106,7 @@ echo "Phenotypic landscape done. Now generating ontology tree..."
 python "${REPO_ROOT}/03.evaluation/modules/03.eval_results/scripts/gen_ontology_tree.py" \
     --json_file   "${JSON_FILE}" \
     --owl_file    "${OWL_FILE}" \
+    --ontology_format "${ONTOLOGY_FORMAT}" \
     --output_dir  "${FIGURES_DIR}" \
     --root_term   "${ROOT_TERM}" \
     --threshold   "${TREE_MIN_CASE}"
