@@ -438,11 +438,10 @@ class TextToOntoGraph:
         Returns:
             Tuple[str, ...]: Ordered unique root-to-node path strings.
         """
-        max_paths = MAX_BREADCRUMB_PATHS
         raw_paths: List[List[str]] = []
 
         def dfs(curr: str, current_path: List[str], active: set[str]) -> None:
-            if len(raw_paths) >= max_paths:
+            if len(raw_paths) >= MAX_BREADCRUMB_PATHS:
                 return
             if not curr or curr in active:
                 if current_path:
@@ -456,7 +455,7 @@ class TextToOntoGraph:
             else:
                 for p in parents:
                     dfs(p, next_path, active)
-                    if len(raw_paths) >= max_paths:
+                    if len(raw_paths) >= MAX_BREADCRUMB_PATHS:
                         break
             active.remove(curr)
 

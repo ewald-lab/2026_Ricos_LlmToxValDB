@@ -20,14 +20,17 @@ if str(REPO_ROOT) not in sys.path:
 from HiPO.model.llm import get_model, test_model
 from HiPO.src.graph import TextToOntoGraph
 from HiPO.src.utils import (
+    check_run_settings,
+    delete_backup_chunks,
+    file_sha256,
+    find_backup_chunks,
     get_or_create_embeddings,
     get_unique_descriptions,
     is_valid_description,
     load_ontology_nodes,
-    delete_backup_chunks,
-    find_backup_chunks,
     merge_backups,
     save_backup_chunk,
+    save_run_settings,
     setup_logging,
 )
 
@@ -485,15 +488,31 @@ def run_inference(
 
     # Resume: skip descriptions already saved in backup chunks of an earlier run
     # with the same output paths. Descriptions that failed are not in any chunk,
-    # so they run again.
+    # so they run again. The chunks hold rows of the input and results of the
+    # model, so the run stops if the input or a setting that decides the results
+    # is different from the earlier run.
     pending = unique_descriptions
     next_backup_idx = 1
     if num_backups > 0:
+        run_settings = {
+            "input_sha256": file_sha256(args.input_file),
+            "target_column": args.target_column,
+            "std_column": args.std_column if use_std else None,
+            "debug_rows": args.debug_rows,
+            "model": args.model,
+            "mode": args.mode,
+            "consensus_runs": args.consensus_runs,
+            "ontology_definitions": args.ontology_definitions,
+            "ontology_embedding_db": args.ontology_embedding_db,
+            "embeddings_model_id": args.embeddings_model_id,
+            "system_prompt_file": args.system_prompt_file,
+        }
         if args.no_resume:
             delete_backup_chunks(args.output_file, args.reasoning_file)
         else:
             done_chunks, done_descs = find_backup_chunks(args.output_file, args.reasoning_file)
             if done_chunks:
+                check_run_settings(args.output_file, run_settings)
                 pending = [d for d in unique_descriptions if d not in done_descs]
                 next_backup_idx = done_chunks[-1] + 1
                 logger.warning(
@@ -501,6 +520,7 @@ def run_inference(
                     f"{total_descs - len(pending)} of {total_descs} descriptions already done, "
                     f"{len(pending)} to process. Use --no_resume to start again."
                 )
+        save_run_settings(args.output_file, run_settings)
 
     def process_description(desc: str) -> Tuple[str, dict, str, list]:
         """
