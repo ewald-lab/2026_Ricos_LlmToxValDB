@@ -48,7 +48,7 @@ import numpy as np
 import polars as pl
 import rdflib
 import seaborn as sns
-from rdflib.namespace import RDFS
+from rdflib.namespace import RDF, RDFS, OWL
 
 try:
     import squarify
@@ -82,8 +82,10 @@ def parse_args() -> argparse.Namespace:
                    help="Reasoning JSON (ToxValDB_Reasoning_mp_*.json)")
     p.add_argument("--missing_tsv", type=Path, default=None,
                    help="Optional per-column missing-%% TSV")
-    p.add_argument("--owl_file", required=True, type=Path,
-                   help="MP ontology TTL file")
+    p.add_argument("--owl_file", required=True, type=str,
+                   help="Path to a local ontology file, or a URL to fetch it from")
+    p.add_argument("--ontology_format", default="turtle",
+                   help="rdflib format hint for --owl_file (e.g. 'xml' for OWL files served from a URL)")
     p.add_argument("--output_dir", required=True, type=Path)
     p.add_argument("--root_term", default="mammalian phenotype")
     p.add_argument("--min_year", type=int, default=None)
@@ -97,10 +99,30 @@ def parse_args() -> argparse.Namespace:
 
 # ── Ontology helpers ──────────────────────────────────────────────────────────
 
-def build_ontology_graph(owl_file: Path) -> tuple[nx.DiGraph, dict, dict]:
+def log_ontology_version(g: rdflib.Graph) -> None:
+    """Record the release of the ontology that was just parsed.
+
+    Sources that track a URL are unversioned and move over time, so this log
+    line is the only per-run record of which release produced these figures.
+
+    Args:
+        g (rdflib.Graph): The parsed ontology graph.
+
+    Returns:
+        None
+    """
+    for subject in g.subjects(RDF.type, OWL.Ontology):
+        version_iri = next(g.objects(subject, OWL.versionIRI), None)
+        version_info = next(g.objects(subject, OWL.versionInfo), None)
+        _print(f"Ontology {subject} | versionIRI={version_iri or 'none'} "
+               f"| versionInfo={version_info or 'none'}", flush=True)
+
+
+def build_ontology_graph(owl_file: str, ontology_format: str = "turtle") -> tuple[nx.DiGraph, dict, dict]:
     _print(f"Parsing ontology: {owl_file}", flush=True)
     g = rdflib.Graph()
-    g.parse(str(owl_file), format="turtle")
+    g.parse(owl_file, format=ontology_format)
+    log_ontology_version(g)
 
     G = nx.DiGraph()          # Edge: child → parent  (subClassOf)
     name_to_uri: dict = {}
@@ -199,7 +221,32 @@ METADATA_COLS = {
     "MATRIX_GUIDELINE", "STUDY_DURATION_YEARS", "TOXVAL_OUTLIER_FLAG",
     "NEGATIVE",
     "TOXICOLOGICAL_EFFECT_LLM_CLEANED",
+    # No longer written by the pipeline, but classified CSVs built from older
+    # preprocessed inputs still carry it. Unlisted, it counts as an ontology term
+    # of depth 0 assigned to every row, so unmapped rows enter the depth statistics.
+    "TOXICOLOGICAL_EFFECT_LLM_STANDARDIZED",
 }
+
+
+def find_active_term_columns(input_file: Path, mp_cols: list[str]) -> list[str]:
+    """Return the ontology-term columns with at least one non-null value.
+
+    Streams the null counts instead of loading every term column: the classified
+    CSV has one column per ontology term, and for mondo (31.5k terms x 423k rows)
+    an eager string load needs more than 150G while this peaks around 16G.
+    """
+    counts = (
+        pl.scan_csv(
+            input_file,
+            infer_schema=False,
+            null_values=["", "None", "none", "NA", "N/A", "NaN", "null"],
+        )
+        .select(pl.len().alias("__total_rows__"), *[pl.col(c).null_count() for c in mp_cols])
+        .collect(engine="streaming")
+        .row(0)
+    )
+    total_rows, missing_counts = counts[0], counts[1:]
+    return [col for col, cnt in zip(mp_cols, missing_counts) if cnt < total_rows]
 
 
 def compute_year_depth_stats(
@@ -219,15 +266,7 @@ def compute_year_depth_stats(
     else:
         schema = pl.read_csv(input_file, n_rows=0).schema
         mp_cols = [c for c in schema.keys() if c not in METADATA_COLS]
-        df_temp = pl.read_csv(
-            input_file,
-            columns=mp_cols,
-            infer_schema_length=0,
-            null_values=["", "None", "none", "NA", "N/A", "NaN", "null"],
-        )
-        total_rows = df_temp.height
-        missing_counts = df_temp.null_count().row(0)
-        active_mp_cols = [col for col, cnt in zip(mp_cols, missing_counts) if cnt < total_rows]
+        active_mp_cols = find_active_term_columns(input_file, mp_cols)
 
     cols_to_load = ["YEAR"] + active_mp_cols
     df = pl.read_csv(
@@ -335,15 +374,7 @@ def run_depth_analysis(args, depth_map: dict, output_dir: Path) -> None:
         _print("Identifying active ontology-term columns directly from CSV...", flush=True)
         schema = pl.read_csv(args.input_file, n_rows=0).schema
         mp_cols = [c for c in schema.keys() if c not in METADATA_COLS]
-        df_temp = pl.read_csv(
-            args.input_file,
-            columns=mp_cols,
-            infer_schema_length=0,
-            null_values=["", "None", "none", "NA", "N/A", "NaN", "null"],
-        )
-        total_rows = df_temp.height
-        missing_counts = df_temp.null_count().row(0)
-        active_mp_cols = [col for col, cnt in zip(mp_cols, missing_counts) if cnt < total_rows]
+        active_mp_cols = find_active_term_columns(args.input_file, mp_cols)
 
     _print(f"  Active ontology-term columns (< 100% missing): {len(active_mp_cols):,}", flush=True)
 
@@ -868,7 +899,7 @@ def main() -> None:
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
     # Parse ontology once – shared by all parts
-    G, name_to_uri, uri_to_name = build_ontology_graph(args.owl_file)
+    G, name_to_uri, uri_to_name = build_ontology_graph(args.owl_file, args.ontology_format)
     depth_map = build_depth_map(G, name_to_uri, uri_to_name, args.root_term)
     term_to_top_branch = map_to_top_branches(G, name_to_uri, uri_to_name, args.root_term)
 
