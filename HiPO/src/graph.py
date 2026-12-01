@@ -61,6 +61,13 @@ def load_analysis_instruction() -> str:
 
 ANALYSIS_INSTRUCTION = load_analysis_instruction()
 
+# Most root-to-node paths shown for one candidate. Terms with many parents
+# (MP immune cells, HP digit bones) have hundreds of paths, and 20 such
+# candidates at 32 paths each made Mode 2 prompts of about 70k tokens.
+# At 5 the 20 largest candidates of any registry ontology stay under 12k
+# hierarchy tokens, while most terms (1-3 paths) are unchanged.
+MAX_BREADCRUMB_PATHS = 5
+
 
 class CandidateEvaluation(BaseModel):
     """Structure for evaluating a single candidate."""
@@ -431,11 +438,10 @@ class TextToOntoGraph:
         Returns:
             Tuple[str, ...]: Ordered unique root-to-node path strings.
         """
-        max_paths = 32
         raw_paths: List[List[str]] = []
 
         def dfs(curr: str, current_path: List[str], active: set[str]) -> None:
-            if len(raw_paths) >= max_paths:
+            if len(raw_paths) >= MAX_BREADCRUMB_PATHS:
                 return
             if not curr or curr in active:
                 if current_path:
@@ -449,7 +455,7 @@ class TextToOntoGraph:
             else:
                 for p in parents:
                     dfs(p, next_path, active)
-                    if len(raw_paths) >= max_paths:
+                    if len(raw_paths) >= MAX_BREADCRUMB_PATHS:
                         break
             active.remove(curr)
 

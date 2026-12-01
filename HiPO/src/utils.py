@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import hashlib
 import logging
+import re
 import sys
 import os
 import sqlite3
@@ -274,7 +276,10 @@ def save_backup_chunk(df: pl.DataFrame, cache_chunk: Dict, backup_idx: int,
 
     if results_list:
         # Create a tiny DataFrame for joining
-        results_df = pl.DataFrame(results_list)
+        # Each row holds only its own hits, so the columns differ from row to row.
+        # Scan every row for the schema: polars infers it from the first 100 rows
+        # by default, and then raises (2.x) or drops later hits silently (1.x).
+        results_df = pl.DataFrame(results_list, infer_schema_length=None)
 
         # Ensure results_df uses Float64 for category columns
         results_df = results_df.with_columns([
@@ -329,26 +334,247 @@ def save_backup_chunk(df: pl.DataFrame, cache_chunk: Dict, backup_idx: int,
             [pl.col(c).max() for c in categories]
         )
 
-    out_csv = output_file.replace('.csv', f'_{backup_idx}.csv')
-    chunk_df.write_csv(out_csv)
+    # Write each file under a temporary name and rename it when complete. The
+    # reasoning JSON goes last: a resumed run counts a chunk as done only when
+    # both files exist, so a crash mid-save never leaves a half chunk behind.
+    out_csv, out_json = backup_chunk_paths(output_file, reasoning_file, backup_idx)
+    chunk_df.write_csv(out_csv + ".tmp")
+    sync_and_replace(out_csv + ".tmp", out_csv)
+    with open(out_json + ".tmp", 'w', encoding='utf-8') as f:
+        json.dump(chunk_reasoning, f, indent=2, ensure_ascii=False)
+    sync_and_replace(out_json + ".tmp", out_json)
     logger.info(f"Saved backup chunk {backup_idx} to {out_csv}")
 
-    out_json = reasoning_file.replace('.json', f'_{backup_idx}.json')
-    if chunk_reasoning:
-        with open(out_json, 'w', encoding='utf-8') as f:
-            json.dump(chunk_reasoning, f, indent=2, ensure_ascii=False)
+
+def sync_and_replace(tmp_path: str, final_path: str) -> None:
+    """
+    Description:
+    Flushes a temporary file to disk and renames it to its final path. Without the
+    flush, a node crash after the rename can leave the final file empty or cut short.
+
+    Args:
+        tmp_path (str): Path of the complete temporary file.
+        final_path (str): Path the file must have when it is safe on disk.
+
+    Returns:
+        None
+    """
+    fd = os.open(tmp_path, os.O_RDONLY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+    os.replace(tmp_path, final_path)
+
+
+def backup_chunk_paths(output_file: str, reasoning_file: str, backup_idx: int) -> Tuple[str, str]:
+    """
+    Description:
+    Returns the CSV and reasoning JSON paths of one backup chunk.
+
+    Args:
+        output_file (str): Base output CSV file path.
+        reasoning_file (str): Base reasoning JSON file path.
+        backup_idx (int): The index of the backup chunk.
+
+    Returns:
+        Tuple[str, str]: The chunk CSV path and the chunk reasoning JSON path.
+    """
+    return (output_file.replace('.csv', f'_{backup_idx}.csv'),
+            reasoning_file.replace('.json', f'_{backup_idx}.json'))
+
+
+def backup_chunk_pattern(base_file: str) -> re.Pattern:
+    """
+    Description:
+    Returns the pattern that matches the backup chunk file names of one base file,
+    and their temporary files. Group 1 is the chunk index, group 2 is ".tmp" or None.
+
+    Args:
+        base_file (str): Base output CSV or reasoning JSON file path.
+
+    Returns:
+        re.Pattern: The compiled file name pattern.
+    """
+    base = Path(base_file)
+    return re.compile(rf"^{re.escape(base.stem)}_(\d+){re.escape(base.suffix)}(\.tmp)?$")
+
+
+def run_settings_path(output_file: str) -> str:
+    """
+    Description:
+    Returns the path of the file that records the settings of a run with backup chunks.
+
+    Args:
+        output_file (str): Base output CSV file path.
+
+    Returns:
+        str: The run settings JSON path.
+    """
+    return output_file.replace('.csv', '_run_settings.json')
+
+
+def file_sha256(file_path: str) -> str:
+    """
+    Description:
+    Computes the SHA-256 checksum of a file.
+
+    Args:
+        file_path (str): Path of the file.
+
+    Returns:
+        str: The checksum as a hexadecimal string.
+    """
+    digest = hashlib.sha256()
+    with open(file_path, 'rb') as f:
+        for block in iter(lambda: f.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def save_run_settings(output_file: str, settings: Dict[str, Any]) -> None:
+    """
+    Description:
+    Records the settings of the current run next to its backup chunks, so that a
+    later run can check them before it resumes.
+
+    Args:
+        output_file (str): Base output CSV file path.
+        settings (Dict[str, Any]): The settings that decide the results (JSON serializable).
+
+    Returns:
+        None
+    """
+    settings_path = run_settings_path(output_file)
+    with open(settings_path + ".tmp", 'w', encoding='utf-8') as f:
+        json.dump(settings, f, indent=2, ensure_ascii=False)
+    sync_and_replace(settings_path + ".tmp", settings_path)
+
+
+def check_run_settings(output_file: str, settings: Dict[str, Any]) -> None:
+    """
+    Description:
+    Checks that the backup chunks of an earlier run were made with the same settings
+    as the current run. Chunks made with a different input or model must not be
+    merged into the output of this run.
+
+    Args:
+        output_file (str): Base output CSV file path.
+        settings (Dict[str, Any]): The settings of the current run (JSON serializable).
+
+    Returns:
+        None
+
+    Raises:
+        RuntimeError: If the settings of the earlier run are different.
+    """
+    logger = logging.getLogger(__name__)
+    settings_path = run_settings_path(output_file)
+    if not os.path.exists(settings_path):
+        logger.warning(
+            f"No run settings file found ({settings_path}): cannot check that the backup chunks "
+            f"come from the same input and settings. Use --no_resume if they do not."
+        )
+        return
+    with open(settings_path, 'r', encoding='utf-8') as f:
+        saved = json.load(f)
+    current = json.loads(json.dumps(settings))
+    changed = sorted(k for k in set(saved) | set(current) if saved.get(k) != current.get(k))
+    if changed:
+        details = "; ".join(f"{k}: {saved.get(k)!r} -> {current.get(k)!r}" for k in changed)
+        raise RuntimeError(
+            f"Cannot resume: the backup chunks of {output_file} were made with different settings ({details}). "
+            f"Use --no_resume to delete them and start again, or use a different output path."
+        )
+
+
+def find_backup_chunks(output_file: str, reasoning_file: str) -> Tuple[List[int], Set[str]]:
+    """
+    Description:
+    Finds the complete backup chunks of an earlier run with the same output paths,
+    so that the run can resume. A chunk is complete when both its CSV and its
+    reasoning JSON exist and the JSON can be read. Partial chunks and temporary
+    files are deleted.
+
+    Args:
+        output_file (str): Base output CSV file path.
+        reasoning_file (str): Base reasoning JSON file path.
+
+    Returns:
+        Tuple[List[int], Set[str]]: The sorted chunk indices, and the descriptions those chunks hold.
+    """
+    logger = logging.getLogger(__name__)
+    out_path = Path(output_file)
+    pattern = backup_chunk_pattern(output_file)
+
+    # Delete the temporary files that a crash mid-save left behind
+    for base_file in (output_file, reasoning_file):
+        base = Path(base_file)
+        base_pattern = backup_chunk_pattern(base_file)
+        for tmp in base.parent.glob(f"{base.stem}_*.tmp"):
+            if base_pattern.match(tmp.name):
+                tmp.unlink()
+
+    indices: List[int] = []
+    done: Set[str] = set()
+    for f in out_path.parent.glob(f"{out_path.stem}_*{out_path.suffix}"):
+        m = pattern.match(f.name)
+        if not m or int(m.group(1)) < 1:
+            continue
+        idx = int(m.group(1))
+        csv_path, json_path = backup_chunk_paths(output_file, reasoning_file, idx)
+        if not os.path.exists(json_path):
+            logger.warning(f"Deleting incomplete backup chunk {idx} (no reasoning file): {csv_path}")
+            os.remove(csv_path)
+            continue
+        try:
+            with open(json_path, 'r', encoding='utf-8') as fh:
+                chunk_descs = json.load(fh).keys()
+        except (json.JSONDecodeError, AttributeError) as e:
+            logger.warning(f"Deleting incomplete backup chunk {idx} (cannot read reasoning file: {e}): {csv_path}")
+            os.remove(csv_path)
+            os.remove(json_path)
+            continue
+        done.update(chunk_descs)
+        indices.append(idx)
+    return sorted(indices), done
+
+
+def delete_backup_chunks(output_file: str, reasoning_file: str) -> None:
+    """
+    Description:
+    Deletes every backup chunk (and temporary file) of an earlier run with the same output paths,
+    and its run settings file.
+
+    Args:
+        output_file (str): Base output CSV file path.
+        reasoning_file (str): Base reasoning JSON file path.
+
+    Returns:
+        None
+    """
+    for base_file in (output_file, reasoning_file):
+        base = Path(base_file)
+        pattern = backup_chunk_pattern(base_file)
+        for f in base.parent.glob(f"{base.stem}_*"):
+            if pattern.match(f.name):
+                f.unlink()
+    if os.path.exists(run_settings_path(output_file)):
+        os.remove(run_settings_path(output_file))
+
 
 def merge_backups(output_file: str, reasoning_file: str,
                   backup_count: int, categories: List[str],
                   target_column: str, schema: Dict) -> None:
     """
     Description:
-    Merges all backup CSV and JSON files into the final outputs.
+    Merges all backup CSV and JSON files into the final outputs. The backups are
+    deleted only when both final outputs are written, so a crash mid-merge loses nothing.
 
     Args:
         output_file (str): The final merged output CSV file path.
         reasoning_file (str): The final merged reasoning JSON file path.
-        backup_count (int): Total number of backup chunk files saved.
+        backup_count (int): Highest backup chunk index. Chunks 1 to backup_count are merged, and missing ones are skipped.
         categories (List[str]): List of ontology categories.
         target_column (str): Name of the raw target column.
         schema (Dict): Target DataFrame schema mapping.
@@ -362,7 +588,8 @@ def merge_backups(output_file: str, reasoning_file: str,
     logger.info("Merging backups to create final results using streaming K-way merge...")
 
     # Merge CSVs
-    backup_csv_files = [output_file.replace('.csv', f'_{i}.csv') for i in range(1, backup_count + 1)]
+    chunk_paths = [backup_chunk_paths(output_file, reasoning_file, i) for i in range(1, backup_count + 1)]
+    backup_csv_files = [csv_path for csv_path, _ in chunk_paths]
     files = []
     readers = []
     for f_path in backup_csv_files:
@@ -445,25 +672,23 @@ def merge_backups(output_file: str, reasoning_file: str,
             f.close()
         out_f.close()
         logger.info(f"Finished merging {count} CSV rows.")
-
-        # Cleanup backups
-        for f in backup_csv_files:
-            if os.path.exists(f):
-                try: os.remove(f)
-                except: pass
     else:
         logger.warning("No CSV backup files found to merge.")
 
     # Merge JSON reasoning
     merged_reasoning = {}
-    json_backups = [reasoning_file.replace('.json', f'_{i}.json') for i in range(1, backup_count + 1)]
+    json_backups = [json_path for _, json_path in chunk_paths]
     for jf in json_backups:
         if os.path.exists(jf):
             with open(jf, 'r', encoding='utf-8') as f:
                 merged_reasoning.update(json.load(f))
-            try: os.remove(jf)
-            except: pass
 
     logger.info(f"Saving final merged reasoning to {reasoning_file}")
     with open(reasoning_file, 'w', encoding='utf-8') as f:
         json.dump(merged_reasoning, f, indent=2, ensure_ascii=False)
+
+    # Cleanup backups
+    for f in backup_csv_files + json_backups + [run_settings_path(output_file)]:
+        if os.path.exists(f):
+            try: os.remove(f)
+            except: pass
