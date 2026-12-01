@@ -24,6 +24,8 @@ from HiPO.src.utils import (
     get_unique_descriptions,
     is_valid_description,
     load_ontology_nodes,
+    delete_backup_chunks,
+    find_backup_chunks,
     merge_backups,
     save_backup_chunk,
     setup_logging,
@@ -86,6 +88,7 @@ def arg_parser() -> argparse.Namespace:
     parser.add_argument("--mode", type=int, default=None, choices=[1, 2], help="Execution mode: 1 for individual verification, 2 for batch selection (default: 1 unless set in llm_config).")
     parser.add_argument("--consensus_runs", type=int, default=None, help="Number of runs for majority voting consensus (default: 3 unless set in llm_config).")
     parser.add_argument("--num_backups", type=int, default=4, help="Number of backups to save during processing (0 to disable).")
+    parser.add_argument("--no_resume", action="store_true", help="Delete backup chunks left by an earlier run with the same output paths and start again. By default the run resumes from them.")
     parser.add_argument("--ontology_definitions", action="store_true", default=None, help="Use node definitions from DB in prompts.")
     parser.add_argument("--context_ontology", default="", help="Context information about the ontology to use in prompts.")
     parser.add_argument("--context_ontology_file", default=None, help="Path to text file containing context information about the ontology.")
@@ -479,7 +482,25 @@ def run_inference(
     total_descs = len(unique_descriptions)
     num_backups = args.num_backups
     backup_interval = (total_descs + num_backups - 1) // num_backups if num_backups > 0 else total_descs + 1
-    backup_count = 1
+
+    # Resume: skip descriptions already saved in backup chunks of an earlier run
+    # with the same output paths. Descriptions that failed are not in any chunk,
+    # so they run again.
+    pending = unique_descriptions
+    next_backup_idx = 1
+    if num_backups > 0:
+        if args.no_resume:
+            delete_backup_chunks(args.output_file, args.reasoning_file)
+        else:
+            done_chunks, done_descs = find_backup_chunks(args.output_file, args.reasoning_file)
+            if done_chunks:
+                pending = [d for d in unique_descriptions if d not in done_descs]
+                next_backup_idx = done_chunks[-1] + 1
+                logger.warning(
+                    f"Resuming from {len(done_chunks)} backup chunk(s) {done_chunks}: "
+                    f"{total_descs - len(pending)} of {total_descs} descriptions already done, "
+                    f"{len(pending)} to process. Use --no_resume to start again."
+                )
 
     def process_description(desc: str) -> Tuple[str, dict, str, list]:
         """
@@ -507,9 +528,9 @@ def run_inference(
         raise RuntimeError(f"All {max_attempts} attempts failed for description '{desc}'. Last error: {last_err}")
 
     with ThreadPoolExecutor(max_workers=args.descriptions_concurrency) as executor:
-        futures = {executor.submit(process_description, desc): desc for desc in unique_descriptions}
+        futures = {executor.submit(process_description, desc): desc for desc in pending}
 
-        for idx, future in enumerate(tqdm(as_completed(futures), total=total_descs, smoothing=0.0)):
+        for idx, future in enumerate(tqdm(as_completed(futures), total=len(pending), smoothing=0.0)):
             desc = futures[future]
             try:
                 desc_res, row_result_values, reasoning, selected = future.result()
@@ -518,19 +539,20 @@ def run_inference(
                 logger.error(f"Error processing description '{desc[:50]}...': {e}")
 
             if num_backups > 0:
-                is_fin = (idx + 1) == total_descs
-                if (idx + 1) % backup_interval == 0 or is_fin:
-                    save_backup_chunk(df, description_cache, backup_count,
+                is_fin = (idx + 1) == len(pending)
+                # An empty chunk (every description in it failed) is not saved: with no
+                # results, save_backup_chunk would write every input row instead.
+                if ((idx + 1) % backup_interval == 0 or is_fin) and description_cache:
+                    save_backup_chunk(df, description_cache, next_backup_idx,
                                     categories, args.target_column,
                                     args.output_file, args.reasoning_file,
                                     target_schema, is_final=is_fin,
                                     debug_rows=args.debug_rows, seen_descriptions=seen_descriptions)
                     description_cache.clear()
-                    if not is_fin:
-                        backup_count += 1
+                    next_backup_idx += 1
 
     if num_backups > 0:
-        merge_backups(args.output_file, args.reasoning_file, backup_count,
+        merge_backups(args.output_file, args.reasoning_file, next_backup_idx - 1,
                     categories, args.target_column, target_schema)
     else:
         logger.info("Applying results to rows and saving...")

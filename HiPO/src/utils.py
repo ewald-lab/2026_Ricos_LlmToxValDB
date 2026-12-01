@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import re
 import sys
 import os
 import sqlite3
@@ -274,7 +275,10 @@ def save_backup_chunk(df: pl.DataFrame, cache_chunk: Dict, backup_idx: int,
 
     if results_list:
         # Create a tiny DataFrame for joining
-        results_df = pl.DataFrame(results_list)
+        # Each row holds only its own hits, so the columns differ from row to row.
+        # Scan every row for the schema: polars infers it from the first 100 rows
+        # by default, and then raises (2.x) or drops later hits silently (1.x).
+        results_df = pl.DataFrame(results_list, infer_schema_length=None)
 
         # Ensure results_df uses Float64 for category columns
         results_df = results_df.with_columns([
@@ -329,14 +333,91 @@ def save_backup_chunk(df: pl.DataFrame, cache_chunk: Dict, backup_idx: int,
             [pl.col(c).max() for c in categories]
         )
 
-    out_csv = output_file.replace('.csv', f'_{backup_idx}.csv')
-    chunk_df.write_csv(out_csv)
+    # Write each file under a temporary name and rename it when complete. The
+    # reasoning JSON goes last: a resumed run counts a chunk as done only when
+    # both files exist, so a crash mid-save never leaves a half chunk behind.
+    out_csv, out_json = backup_chunk_paths(output_file, reasoning_file, backup_idx)
+    chunk_df.write_csv(out_csv + ".tmp")
+    os.replace(out_csv + ".tmp", out_csv)
+    with open(out_json + ".tmp", 'w', encoding='utf-8') as f:
+        json.dump(chunk_reasoning, f, indent=2, ensure_ascii=False)
+    os.replace(out_json + ".tmp", out_json)
     logger.info(f"Saved backup chunk {backup_idx} to {out_csv}")
 
-    out_json = reasoning_file.replace('.json', f'_{backup_idx}.json')
-    if chunk_reasoning:
-        with open(out_json, 'w', encoding='utf-8') as f:
-            json.dump(chunk_reasoning, f, indent=2, ensure_ascii=False)
+
+def backup_chunk_paths(output_file: str, reasoning_file: str, backup_idx: int) -> Tuple[str, str]:
+    """
+    Description:
+    Returns the CSV and reasoning JSON paths of one backup chunk.
+
+    Args:
+        output_file (str): Base output CSV file path.
+        reasoning_file (str): Base reasoning JSON file path.
+        backup_idx (int): The index of the backup chunk.
+
+    Returns:
+        Tuple[str, str]: The chunk CSV path and the chunk reasoning JSON path.
+    """
+    return (output_file.replace('.csv', f'_{backup_idx}.csv'),
+            reasoning_file.replace('.json', f'_{backup_idx}.json'))
+
+
+def find_backup_chunks(output_file: str, reasoning_file: str) -> Tuple[List[int], Set[str]]:
+    """
+    Description:
+    Finds the complete backup chunks of an earlier run with the same output paths,
+    so that the run can resume. A chunk is complete when both its CSV and its
+    reasoning JSON exist. Partial chunks and temporary files are deleted.
+
+    Args:
+        output_file (str): Base output CSV file path.
+        reasoning_file (str): Base reasoning JSON file path.
+
+    Returns:
+        Tuple[List[int], Set[str]]: The sorted chunk indices, and the descriptions those chunks hold.
+    """
+    logger = logging.getLogger(__name__)
+    out_path = Path(output_file)
+    pattern = re.compile(rf"^{re.escape(out_path.stem)}_(\d+){re.escape(out_path.suffix)}$")
+
+    for tmp in list(out_path.parent.glob(f"{out_path.stem}_*.tmp")) + \
+               list(Path(reasoning_file).parent.glob(f"{Path(reasoning_file).stem}_*.tmp")):
+        tmp.unlink()
+
+    indices: List[int] = []
+    done: Set[str] = set()
+    for f in out_path.parent.glob(f"{out_path.stem}_*{out_path.suffix}"):
+        m = pattern.match(f.name)
+        if not m or int(m.group(1)) < 1:
+            continue
+        idx = int(m.group(1))
+        csv_path, json_path = backup_chunk_paths(output_file, reasoning_file, idx)
+        if not os.path.exists(json_path):
+            logger.warning(f"Deleting incomplete backup chunk {idx} (no reasoning file): {csv_path}")
+            os.remove(csv_path)
+            continue
+        with open(json_path, 'r', encoding='utf-8') as fh:
+            done.update(json.load(fh).keys())
+        indices.append(idx)
+    return sorted(indices), done
+
+
+def delete_backup_chunks(output_file: str, reasoning_file: str) -> None:
+    """
+    Description:
+    Deletes every backup chunk (and temporary file) of an earlier run with the same output paths.
+
+    Args:
+        output_file (str): Base output CSV file path.
+        reasoning_file (str): Base reasoning JSON file path.
+
+    Returns:
+        None
+    """
+    for base in (Path(output_file), Path(reasoning_file)):
+        for f in base.parent.glob(f"{base.stem}_*"):
+            if re.match(rf"^{re.escape(base.stem)}_\d+{re.escape(base.suffix)}(\.tmp)?$", f.name):
+                f.unlink()
 
 def merge_backups(output_file: str, reasoning_file: str,
                   backup_count: int, categories: List[str],
