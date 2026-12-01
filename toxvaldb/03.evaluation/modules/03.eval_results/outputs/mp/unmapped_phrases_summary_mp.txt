@@ -1,78 +1,84 @@
 UNMAPPED PHRASE QUALITATIVE SUMMARY (MP)
-Total phrases: 15586 | Mapped: 15279 (98.03%) | Unmapped: 307 (1.97%)
+Total phrases: 15586 | Mapped: 15272 (97.99%) | Unmapped: 314 (2.01%)
 
-=== Category: Other Unmapped Endpoint (209 phrases, 68.1%) ===
-   1. nodules
-   2. fibrosis
-   3. gross pathology
-   4. clinically sick
-   5. discharge
-   6. skin healing
-   7. clinical signs
-   8. red nasal discharge
-   9. altered epithelial hyaline droplets
-  10. flocculent precipitate
-  11. hypoplasia
-  12. altered alt parameters
-  13. larynx: no evident changes systemic effect
-  14. clinical signs: bilateral ptosis
-  15. clinical signs: feces occult blood
-  16. gross pathology: abscess
-  17. gross pathology: fistula draining
-  18. histopathology parameters: non-neoplastic colloid alteration
-  19. histopathology: non-neoplastic fibrosis
-  20. histopathology: non-neoplastic smooth muscle hypertrophy
+=== Category: Other Unmapped Endpoint (213 phrases, 67.8%) ===
+   1. mucosal thickening
+   2. gross pathology
+   3. clinically sick
+   4. discharge
+   5. hemosiderin deposition in kidneys
+   6. flocculent precipitate
+   7. minute volume decreased
+   8. hypoplasia
+   9. laryngeal regeneration
+  10. altered alt parameters
+  11. larynx: no evident changes systemic effect
+  12. clinical signs: bilateral ptosis
+  13. dark red discoloration of mucosa
+  14. gross pathology: fistula draining
+  15. histopathology parameters: non-neoplastic colloid alteration
+  16. histopathology: non-neoplastic fibrosis
+  17. histopathology: non-neoplastic degeneration
+  18. gross pathology: adhesion
+  19. gross pathology: hyperplasia
+  20. histopathology: non-neoplastic regeneration
 
-=== Category: Molecular / Enzyme Assay Endpoint (75 phrases, 24.4%) ===
-   1. altered N-acetyl-beta-D-glucosaminidase (NAG)
-   2. altered superoxide dismutase enzyme activity
-   3. genetics: estrogen receptor beta mrna
-   4. genetics: altered steroidogenic acute regulatory protein mrna
-   5. genetics: altered interleukin-2 mrna
-   6. genetics: glutathione reductase mrna
-   7. genetics: altered cyp1a1 mRNA
-   8. enzyme(s): altered adenosine triphosphatase activity
-   9. genetics: follicle stimulating hormone beta mrna
-  10. genetics: altered luteinizing hormone alpha-subunit mrna
-  11. genetics: altered luteinizing hormone beta-subunit mrna
-  12. genetics: insl3 mrna
-  13. genetics: altered bax mrna
-  14. genetics: altered p450-17alpha mrna
-  15. genetics: altered cytochrome p-450 1a2 mrna
-  16. genetics: altered acetylcholinesterase mrna
-  17. genetics: ornithine decarboxylase mrna
-  18. genetics: altered estrogen receptor alpha mrna
-  19. genetics: altered cytochrome p450 3a2 mrna
-  20. genetics: altered cytochrome p450 2b3 mrna
+=== Category: Molecular / Enzyme Assay Endpoint (72 phrases, 22.9%) ===
+   1. genetics: estrogen receptor beta mrna
+   2. genetics: altered interferon gamma mrna
+   3. genetics: altered interleukin 12a mrna
+   4. genetics: follicle stimulating hormone beta mrna
+   5. genetics: altered luteinizing hormone alpha-subunit mrna
+   6. genetics: altered gonadotropin alpha subunit mrna
+   7. genetics: altered luteinizing hormone beta-subunit mrna
+   8. genetics: insl3 mrna
+   9. genetics: altered bax mrna
+  10. genetics: gonadotrophin releasing hormone (gnrh) mrna
+  11. genetics: ornithine decarboxylase mrna
+  12. genetics: altered p450-17alpha mrna
+  13. genetics: altered cytochrome p-450 1a2 mrna
+  14. genetics: altered acetylcholinesterase mrna
+  15. genetics: altered corticotropin-releasing factor mrna
+  16. genetics: altered estrogen receptor alpha mrna
+  17. genetics: altered cytochrome p450 3a2 mrna
+  18. genetics: altered cytochrome p450 2b3 mrna
+  19. genetics: altered cytochrome p450 4a14 mrna
+  20. genetics: type iii iodothyronine deiodinase mrna
 
-=== Category: Negative / Normal Clinical Finding (13 phrases, 4.2%) ===
-   1. altered body weight and weight gain: normal
-   2. increased incidences of abnormalities
-   3. clinical abnormality
-   4. increased incidence of abnormalities parameters
-   5. clinical signs: abnormalities
-   6. gross pathology: abnormalities
-   7. necropsy: abnormalities in other organs
-   8. clinical abnormalities parameters
-   9. clinical observations: abnormalities
+=== Category: Negative / Normal Clinical Finding (14 phrases, 4.5%) ===
+   1. abnormal histopathology
+   2. blood: altered normalized plasma pfhxa concentration
+   3. increased incidences of abnormalities
+   4. clinical abnormality
+   5. increased incidence of abnormalities parameters
+   6. clinical signs: abnormalities
+   7. gross pathology: abnormalities
+   8. necropsy: abnormalities in other organs
+   9. clinical abnormalities parameters
   10. clinical signs parameters: abnormal phenotype detected
-  11. whole body: necropsy abnormality
+  11. clinical observations: abnormalities
   12. gross pathology: abnormal phenotype detected
-  13. abnormalities
+  13. whole body: necropsy abnormality
+  14. abnormalities
 
-=== Category: Generic / Vague Description (5 phrases, 1.6%) ===
-   1. degeneration
-   2. histopathology: non-neoplastic
-   3. fibrotic
-   4. effect on desmin expression
-   5. effect on system
+=== Category: Generic / Vague Description (9 phrases, 2.9%) ===
+   1. regeneration
+   2. degeneration
+   3. clinical signs: lesion
+   4. histopathology: non-neoplastic
+   5. fibrotic
+   6. effect on mono
+   7. effect on epithelium system effect
+   8. effect on fetal
+   9. effect on systemic effects
 
-=== Category: Administrative / Text Noise (5 phrases, 1.6%) ===
+=== Category: Administrative / Text Noise (6 phrases, 1.9%) ===
    1. -
-   2. hd
-   3. p0:
-   4. f1:
-   5. f2:
+   2. na
+   3. hd
+   4. p0:
+   5. f1:
+   6. f2:
 
 === Category: Pharmacokinetic / Exposure Parameter (0 phrases, 0.0%) ===
 

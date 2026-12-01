@@ -1,0 +1,110 @@
+UNMAPPED PHRASE QUALITATIVE SUMMARY (CMO)
+Total phrases: 15586 | Mapped: 4913 (31.52%) | Unmapped: 10673 (68.48%)
+
+=== Category: Other Unmapped Endpoint (9603 phrases, 90.0%) ===
+   1. hepatic system effect
+   2. gastrointestinal system effect
+   3. reproductive system effect
+   4. forestomach hyperplasia
+   5. nephropathy
+   6. neurological system effect
+   7. centrilobular vacuolization
+   8. neurological effects
+   9. renal system effect
+  10. neurobehavioral effects
+  11. musculoskeletal system effect
+  12. endocrine system effect
+  13. multifocal color change
+  14. histopathologic kidney lesions
+  15. decreased humoral immunity
+  16. inhibition of erythrocyte and brain acetylcholinesterase
+  17. hemolytic anemia
+  18. altered immunological parameters
+  19. inhibition of brain acetylcholinesterase
+  20. bilateral extra lumbar ribs
+
+=== Category: Negative / Normal Clinical Finding (536 phrases, 5.0%) ===
+   1. abnormal posture
+   2. abnormal survival
+   3. abnormal coat appearance
+   4. abnormal penis morphology
+   5. abnormal skin appearance
+   6. abnormal skin coloration
+   7. abnormal hemopoiesis
+   8. abnormal respiration
+   9. abnormal respiratory sounds
+  10. abnormal salivary gland morphology
+  11. abnormal oral mucosa morphology
+  12. abnormal nasal cavity morphology
+  13. abnormal nictitating membrane morphology
+  14. abnormal ovarian follicle morphology
+  15. abnormal nasal mucosa morphology
+  16. abnormal snout morphology
+  17. abnormal skin condition
+  18. abnormal quietness
+  19. abnormal gait
+  20. abnormal food intake
+
+=== Category: Molecular / Enzyme Assay Endpoint (315 phrases, 3.0%) ===
+   1. neurological: decreased rbc ache activity
+   2. increased ALP activity in lung tissue and/or BALF
+   3. altered dopamine receptor (caudate-putamen) binding
+   4. hypoactivity
+   5. overactivity
+   6. hyperactivity
+   7. decreased activity
+   8. underactivity
+   9. suppression of pre-ACTH cortisol activity
+  10. elevated hepatic transaminase
+  11. altered secretory activity in mammary glands
+  12. clinical signs: hypoactivity
+  13. clinical signs: hyperactivity
+  14. behaviour: hypoactivity
+  15. regulation of succinate dehydrogenase activity
+  16. increased cholinesterase activity
+  17. decreased cytochrome c oxidase activity
+  18. clinical signs: increased gnawing activity
+  19. decreased activity of nadph oxidase
+  20. behaviour (functional findings): hyperactivity
+
+=== Category: Generic / Vague Description (206 phrases, 1.9%) ===
+   1. effect on gastrointestinal system
+   2. effect on hepatic system
+   3. effect on renal system
+   4. effect on lymph nodes system
+   5. effect on nasal epithelium system
+   6. effect on lung system
+   7. effect on neuropathology
+   8. effect on visible blood vessels
+   9. effect on spleen system effect
+  10. altered organ weight
+  11. effect on clinical signs parameters
+  12. effect on piloerection
+  13. effect on mandibular lymph nodes system effect
+  14. effect on mesenteric lymph nodes system effect
+  15. effect on ovaries system effect
+  16. effect on kidneys system effect
+  17. effect on edema
+  18. regeneration
+  19. effect on small adrenal glands system effect
+  20. effect on focal cardiac nodules of the atrioventricular valve system effect
+
+=== Category: Pharmacokinetic / Exposure Parameter (7 phrases, 0.1%) ===
+   1. altered limited systemic exposure
+   2. altered toxicokinetics: auc
+   3. altered half-life parameters
+   4. plasma: altered very low density lipoprotein (vldl) half-life
+   5. plasma: cholesterol clearance, hdl
+   6. plasma: altered very low density lipoprotein (vldl) clearance
+   7. altered systemic exposure
+
+=== Category: Administrative / Text Noise (6 phrases, 0.1%) ===
+   1. -
+   2. na
+   3. hd
+   4. p0:
+   5. f1:
+   6. f2:
+
+=== Category: Study Metadata / Text Block Artifact (0 phrases, 0.0%) ===
+

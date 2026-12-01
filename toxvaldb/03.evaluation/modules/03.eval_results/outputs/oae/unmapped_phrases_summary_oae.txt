@@ -1,0 +1,108 @@
+UNMAPPED PHRASE QUALITATIVE SUMMARY (OAE)
+Total phrases: 15586 | Mapped: 13012 (83.49%) | Unmapped: 2574 (16.51%)
+
+=== Category: Other Unmapped Endpoint (2138 phrases, 83.1%) ===
+   1. centrilobular vacuolization
+   2. inhibition of cholinesterase
+   3. vacuolation of myelin
+   4. sperm morphology
+   5. renal tubule regeneration
+   6. inhibition of brain acetylcholinesterase
+   7. renal tubular regeneration
+   8. altered body weight
+   9. histopathological change parameters
+  10. kidney weight: altered relative
+  11. liver cell polymorphisms
+  12. weight parameters
+  13. alveolar macrophage hyperplasia
+  14. altered mortality
+  15. mortality parameters
+  16. macrophage hyperplasia
+  17. altered weight parameters
+  18. lesions in the respiratory epithelium
+  19. metaplasia of the larynx
+  20. respiratory epithelium squamous metaplasia
+
+=== Category: Molecular / Enzyme Assay Endpoint (220 phrases, 8.5%) ===
+   1. neurological: decreased rbc ache activity
+   2. altered dopamine receptor (caudate-putamen) binding
+   3. hypoactivity
+   4. decreased activity
+   5. broncho-alveolar lavage: interleukin-6
+   6. clinical signs: hypoactivity
+   7. regulation of succinate dehydrogenase activity
+   8. increased cholinesterase activity
+   9. decreased activity of nadph oxidase
+  10. decreased cholinesterase activity
+  11. increased lipoprotein lipase activity
+  12. clinical biochemistry: increased renin activity
+  13. clinical biochemistry: reduced factor xi activity
+  14. reduced factor xii activity
+  15. increased n-acetyl-beta-d-glucosaminidase (nag)
+  16. increased renin activity
+  17. genetics: altered gene expression
+  18. cell(s): receptor site binding capacity
+  19. altered superoxide dismutase enzyme activity
+  20. genetics: estrogen receptor beta mrna
+
+=== Category: Negative / Normal Clinical Finding (153 phrases, 5.9%) ===
+   1. abnormal survival
+   2. abnormal coat appearance
+   3. abnormal lymph node morphology
+   4. abnormal nasal cavity morphology
+   5. abnormal mammary gland morphology
+   6. abnormal t wave
+   7. abnormalities in the st wave
+   8. abnormal body weight
+   9. abnormality of subcutaneous fat tissue
+  10. abnormal bowman capsule morphology
+  11. mortality: abnormal survival
+  12. gross pathology: abnormal mammary gland morphology
+  13. abnormal kupffer cell morphology
+  14. histopathology: non-neoplastic abnormality of the eye
+  15. clinical signs: abnormal coat appearance
+  16. histopathology: non-neoplastic abnormal alveolar macrophage number
+  17. clinical signs: abnormal estrous cycle
+  18. gross pathology: abnormal forestomach morphology
+  19. histopathology: non-neoplastic abnormal cell nucleus morphology
+  20. histopathology: non-neoplastic abnormality of the pituitary gland
+
+=== Category: Generic / Vague Description (52 phrases, 2.0%) ===
+   1. altered organ weight
+   2. effect on clinical signs parameters
+   3. effect on scaling
+   4. regeneration
+   5. effect on mortality parameters
+   6. effect on adrenal weight
+   7. degeneration
+   8. effect on harderian gland function
+   9. effect on basophilic medullary tubules in the kidneys
+  10. effect on adrenal gland weight change
+  11. effect on multinucleated macrophages
+  12. effect on pigmented macrophages
+  13. effect on clinical observations parameters
+  14. effect on mortality
+  15. effect on histopathology parameters
+  16. effect on endocardium
+  17. clinical signs: lesion
+  18. effect on corpus luteum
+  19. effect on peyer's patch
+  20. effect on gross pathology parameters
+
+=== Category: Administrative / Text Noise (6 phrases, 0.2%) ===
+   1. -
+   2. na
+   3. hd
+   4. p0:
+   5. f2:
+   6. f1:
+
+=== Category: Pharmacokinetic / Exposure Parameter (5 phrases, 0.2%) ===
+   1. altered limited systemic exposure
+   2. plasma: altered very low density lipoprotein (vldl) half-life
+   3. altered half-life parameters
+   4. plasma: cholesterol clearance, hdl
+   5. altered systemic exposure
+
+=== Category: Study Metadata / Text Block Artifact (0 phrases, 0.0%) ===
+

@@ -1,0 +1,110 @@
+UNMAPPED PHRASE QUALITATIVE SUMMARY (AOP)
+Total phrases: 15586 | Mapped: 9928 (63.70%) | Unmapped: 5658 (36.30%)
+
+=== Category: Other Unmapped Endpoint (4979 phrases, 88.0%) ===
+   1. bilateral extra lumbar ribs
+   2. altered hematological parameters
+   3. altered body weight
+   4. increased absolute and relative kidney weight
+   5. musculoskeletal system effect
+   6. increased sorbitol dehydrogenase
+   7. renal tubule regeneration
+   8. altered liver weight
+   9. hepatocyte hypertrophy
+  10. hemolytic anemia
+  11. renal tubular regeneration
+  12. increased relative kidney weight
+  13. increased kidney weight
+  14. kidney weight: altered relative
+  15. lymphatic system effect
+  16. delayed ossification of the cervical vertebrae
+  17. extra ribs
+  18. increase in thyroid tumours
+  19. nodules
+  20. increased relative lung weights
+
+=== Category: Negative / Normal Clinical Finding (446 phrases, 7.9%) ===
+   1. abnormal cervical ribs
+   2. abnormal coat appearance
+   3. abnormal spleen morphology
+   4. abnormal bone marrow morphology
+   5. abnormal skin appearance
+   6. abnormal lymph node morphology
+   7. abnormal skin coloration
+   8. abnormal salivary gland morphology
+   9. abnormal hemopoiesis
+  10. abnormal oral mucosa morphology
+  11. abnormal nictitating membrane morphology
+  12. abnormal uterus morphology
+  13. abnormal trachea gland morphology
+  14. abnormal mammary gland morphology
+  15. abnormal larynx morphology
+  16. abnormal ovarian follicle morphology
+  17. abnormal skin condition
+  18. abnormal adrenal gland morphology
+  19. abnormal rectum morphology
+  20. abnormal food intake
+
+=== Category: Molecular / Enzyme Assay Endpoint (118 phrases, 2.1%) ===
+   1. altered serum activities of alkaline phosphatase
+   2. altered dopamine receptor (caudate-putamen) binding
+   3. decreased activity
+   4. altered plasma alkaline phosphatase activities
+   5. altered transaminase level
+   6. decreased circulating alanine transaminase level
+   7. decreased circulating aspartate transaminase level
+   8. decreased circulating alkaline phosphatase level
+   9. altered alkaline phosphatase activity
+  10. urinalysis: increased n-acetyl-beta-d-glucosaminidase (nag)
+  11. decreased activity of nadph oxidase
+  12. transaminase level decreased
+  13. altered alkaline phosphatase of bone origin
+  14. clinical biochemistry: increased renin activity
+  15. clinical biochemistry: reduced factor xi activity
+  16. reduced factor xii activity
+  17. low alkaline phosphatase of bone origin
+  18. increased gnawing activity
+  19. decreased alkaline phosphatase activity
+  20. increased n-acetyl-beta-d-glucosaminidase (nag)
+
+=== Category: Generic / Vague Description (102 phrases, 1.8%) ===
+   1. altered organ weight
+   2. effect on clinical signs parameters
+   3. effect on piloerection
+   4. effect on mandibular lymph nodes system effect
+   5. effect on mesenteric lymph nodes system effect
+   6. effect on ovaries system effect
+   7. effect on spleen nodule system effect
+   8. effect on thymus weight
+   9. effect on prostate atrophy system effect
+  10. effect on cytoplasmic vacuolization in adrenal glands system effect
+  11. effect on small adrenal glands system effect
+  12. effect on adrenal weight
+  13. effect on harderian gland function
+  14. degeneration
+  15. effect on vomiting
+  16. effect on pancreas system
+  17. effect on uterus system
+  18. effect on soft stool
+  19. effect on basophilic medullary tubules in the kidneys
+  20. effect on thymus system effect
+
+=== Category: Pharmacokinetic / Exposure Parameter (7 phrases, 0.1%) ===
+   1. altered limited systemic exposure
+   2. altered toxicokinetics: auc
+   3. plasma: altered very low density lipoprotein (vldl) half-life
+   4. altered half-life parameters
+   5. plasma: cholesterol clearance, hdl
+   6. plasma: altered very low density lipoprotein (vldl) clearance
+   7. altered systemic exposure
+
+=== Category: Administrative / Text Noise (6 phrases, 0.1%) ===
+   1. -
+   2. na
+   3. hd
+   4. f1:
+   5. p0:
+   6. f2:
+
+=== Category: Study Metadata / Text Block Artifact (0 phrases, 0.0%) ===
+

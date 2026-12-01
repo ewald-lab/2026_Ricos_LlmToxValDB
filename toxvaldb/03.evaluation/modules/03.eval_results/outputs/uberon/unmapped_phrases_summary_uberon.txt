@@ -1,0 +1,112 @@
+UNMAPPED PHRASE QUALITATIVE SUMMARY (UBERON)
+Total phrases: 15586 | Mapped: 4265 (27.36%) | Unmapped: 11321 (72.64%)
+
+=== Category: Other Unmapped Endpoint (10273 phrases, 90.7%) ===
+   1. altered hematological parameters
+   2. increased absolute and relative kidney weight
+   3. nephropathy
+   4. altered body weight
+   5. increased sorbitol dehydrogenase
+   6. hepatocyte hypertrophy
+   7. neurobehavioral effects
+   8. centrilobular vacuolization
+   9. neurological effects
+  10. sperm morphology
+  11. altered liver weight
+  12. reduced weight
+  13. decreased humoral immunity
+  14. histopathologic kidney lesions
+  15. inhibition of brain acetylcholinesterase
+  16. mucosal thickening
+  17. altered cardiac parameters
+  18. inhibition of erythrocyte and brain acetylcholinesterase
+  19. hemolytic anemia
+  20. increased kidney weight
+
+=== Category: Negative / Normal Clinical Finding (473 phrases, 4.2%) ===
+   1. abnormal posture
+   2. abnormal survival
+   3. abnormal coat appearance
+   4. abnormal skin appearance
+   5. abnormal skin coloration
+   6. abnormal hemopoiesis
+   7. abnormal respiration
+   8. abnormal kidney morphology
+   9. abnormal respiratory sounds
+  10. abnormal mammary gland morphology
+  11. abnormal liver morphology
+  12. abnormal larynx morphology
+  13. abnormalities in the st wave
+  14. abnormal blood ion concentration
+  15. abnormal t wave
+  16. abnormal heartbeat
+  17. abnormal skin condition
+  18. abnormal qrs complex
+  19. abnormal quietness
+  20. abnormal gait
+
+=== Category: Molecular / Enzyme Assay Endpoint (433 phrases, 3.8%) ===
+   1. increased serum alkaline phosphatase
+   2. neurological: decreased rbc ache activity
+   3. increased B-glucuronidase activity in lung tissue and/or BALF
+   4. increased AP activity in lung tissue and/or BALF
+   5. increased ALP activity in lung tissue and/or BALF
+   6. altered serum activities of alkaline phosphatase
+   7. altered serum activities of glutamic-pyruvic transaminase
+   8. increased serum glutamic pyruvic transaminase and alkaline phosphatase enzyme levels
+   9. hypoactivity
+  10. overactivity
+  11. hyperactivity
+  12. increased circulating alanine transaminase level
+  13. elevated serum glutamic-pyruvic transaminase levels
+  14. decreased activity
+  15. underactivity
+  16. altered plasma alkaline phosphatase activities
+  17. increased circulating alkaline phosphatase level
+  18. increased circulating aspartate transaminase level
+  19. suppression of pre-ACTH cortisol activity
+  20. altered transaminase level
+
+=== Category: Generic / Vague Description (127 phrases, 1.1%) ===
+   1. altered organ weight
+   2. effect on neuropathology
+   3. effect on clinical signs parameters
+   4. effect on piloerection
+   5. effect on edema
+   6. effect on scaling
+   7. regeneration
+   8. effect on lung lesions system effect
+   9. effect on cytoplasmic vacuolization in adrenal glands system effect
+  10. effect on hepatic vacuolization system effect
+  11. effect on prostate atrophy system effect
+  12. effect on mammary development changes system effect
+  13. effect on liver weight
+  14. effect on adrenal weight
+  15. effect on thymus weight
+  16. effect on mortality parameters
+  17. degeneration
+  18. effect on basophilic cortical tubules in the kidneys
+  19. effect on basophilic medullary tubules in the kidneys
+  20. effect on vomiting
+
+=== Category: Pharmacokinetic / Exposure Parameter (9 phrases, 0.1%) ===
+   1. altered limited systemic exposure
+   2. altered toxicokinetics: auc
+   3. decreased creatinine clearance
+   4. altered creatinine clearance
+   5. plasma: altered very low density lipoprotein (vldl) half-life
+   6. plasma: cholesterol clearance, hdl
+   7. altered half-life parameters
+   8. plasma: altered very low density lipoprotein (vldl) clearance
+   9. altered systemic exposure
+
+=== Category: Administrative / Text Noise (6 phrases, 0.1%) ===
+   1. -
+   2. na
+   3. hd
+   4. p0:
+   5. f1:
+   6. f2:
+
+=== Category: Study Metadata / Text Block Artifact (0 phrases, 0.0%) ===
+

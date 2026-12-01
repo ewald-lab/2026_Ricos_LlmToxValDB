@@ -1,0 +1,109 @@
+UNMAPPED PHRASE QUALITATIVE SUMMARY (MONDO)
+Total phrases: 15586 | Mapped: 12278 (78.78%) | Unmapped: 3308 (21.22%)
+
+=== Category: Other Unmapped Endpoint (2801 phrases, 84.7%) ===
+   1. weight parameters
+   2. reduced weight
+   3. altered body weight
+   4. sperm morphology
+   5. hepatocyte hypertrophy
+   6. renal tubule regeneration
+   7. inhibition of brain acetylcholinesterase
+   8. inhibition of erythrocyte and brain acetylcholinesterase
+   9. inhibition of cholinesterase
+  10. enzyme release consistent with cell membrane damage and tissue injury
+  11. necrotic lesions
+  12. type ii cell hyperplasia
+  13. mucosal thickening
+  14. renal tubular regeneration
+  15. liver cell polymorphisms
+  16. kidney weight: altered relative
+  17. slow respiration
+  18. kidney weight: altered absolute
+  19. nodules
+  20. hyaline degeneration of nasal olfactory epithelium
+
+=== Category: Molecular / Enzyme Assay Endpoint (292 phrases, 8.8%) ===
+   1. increased serum alkaline phosphatase
+   2. increased B-glucuronidase activity in lung tissue and/or BALF
+   3. increased ALP activity in lung tissue and/or BALF
+   4. altered serum activities of glutamic-pyruvic transaminase
+   5. altered serum activities of alkaline phosphatase
+   6. increased AP activity in lung tissue and/or BALF
+   7. increased serum glutamic pyruvic transaminase and alkaline phosphatase enzyme levels
+   8. altered dopamine receptor (caudate-putamen) binding
+   9. hypoactivity
+  10. decreased activity
+  11. increased circulating alanine transaminase level
+  12. elevated serum glutamic-pyruvic transaminase levels
+  13. altered plasma alkaline phosphatase activities
+  14. increased circulating alkaline phosphatase level
+  15. increased circulating aspartate transaminase level
+  16. higher alkaline phosphatase activity
+  17. alkaline phosphatase increased
+  18. decreased circulating alanine transaminase level
+  19. decreased circulating aspartate transaminase level
+  20. broncho-alveolar lavage: interleukin-6
+
+=== Category: Negative / Normal Clinical Finding (148 phrases, 4.5%) ===
+   1. abnormal mammary gland morphology
+   2. abnormal trachea gland morphology
+   3. abnormal t wave
+   4. abnormal gait
+   5. abnormal cyst
+   6. clinical signs: abnormal gait
+   7. clinical signs: abnormal posture
+   8. food efficiency: abnormal compensatory feeding amount
+   9. histopathology: non-neoplastic abnormal corpus luteum morphology
+  10. histopathology: non-neoplastic abnormal alveolar macrophage number
+  11. abnormal circulating enzyme level
+  12. gross pathology: abnormal forestomach morphology
+  13. histopathology: non-neoplastic abnormal cell nucleus morphology
+  14. abnormal Peyer's patch epithelium morphology
+  15. abnormal circulating lipase level
+  16. organ weights and organ / body weight ratios: abnormal weight
+  17. histopathology: non-neoplastic abnormal endoplasmic reticulum morphology
+  18. histopathology: non-neoplastic abnormal harderian gland physiology
+  19. abnormal circulating alkaline phosphatase level
+  20. histopathology parameters: non-neoplastic abnormal bile canaliculus morphology
+
+=== Category: Generic / Vague Description (55 phrases, 1.7%) ===
+   1. altered organ weight
+   2. effect on clinical signs parameters
+   3. effect on piloerection
+   4. effect on scaling
+   5. effect on edema
+   6. regeneration
+   7. effect on liver weight
+   8. effect on mortality parameters
+   9. effect on harderian gland function
+  10. degeneration
+  11. effect on basophilic medullary tubules in the kidneys
+  12. effect on vomiting
+  13. effect on liver weight change
+  14. effect on harderian glands system effect
+  15. effect on pigmented macrophages
+  16. effect on clinical observations parameters
+  17. effect on mortality
+  18. effect on histopathology parameters
+  19. effect on clinical biochemistry parameters
+  20. clinical signs: lesion
+
+=== Category: Pharmacokinetic / Exposure Parameter (6 phrases, 0.2%) ===
+   1. altered limited systemic exposure
+   2. altered toxicokinetics: auc
+   3. plasma: altered very low density lipoprotein (vldl) half-life
+   4. altered half-life parameters
+   5. plasma: cholesterol clearance, hdl
+   6. altered systemic exposure
+
+=== Category: Administrative / Text Noise (6 phrases, 0.2%) ===
+   1. -
+   2. na
+   3. hd
+   4. p0:
+   5. f1:
+   6. f2:
+
+=== Category: Study Metadata / Text Block Artifact (0 phrases, 0.0%) ===
+

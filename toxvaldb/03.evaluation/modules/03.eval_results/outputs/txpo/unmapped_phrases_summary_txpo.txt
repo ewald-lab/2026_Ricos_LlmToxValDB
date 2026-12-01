@@ -1,0 +1,113 @@
+UNMAPPED PHRASE QUALITATIVE SUMMARY (TXPO)
+Total phrases: 15586 | Mapped: 1520 (9.75%) | Unmapped: 14066 (90.25%)
+
+=== Category: Other Unmapped Endpoint (12535 phrases, 89.1%) ===
+   1. neurological system effect
+   2. reproductive system effect
+   3. altered hematological parameters
+   4. gastrointestinal system effect
+   5. altered body weight
+   6. respiratory system effect
+   7. increased absolute and relative kidney weight
+   8. musculoskeletal system effect
+   9. renal system effect
+  10. neurobehavioral effects
+  11. neurological effects
+  12. reduced weight
+  13. sperm morphology
+  14. renal tubule regeneration
+  15. endocrine system effect
+  16. renal tubular regeneration
+  17. kidney weight: altered relative
+  18. increased kidney weight
+  19. kidney weight: altered absolute
+  20. decreased humoral immunity
+
+=== Category: Negative / Normal Clinical Finding (868 phrases, 6.2%) ===
+   1. abnormal posture
+   2. abnormal cervical ribs
+   3. abnormal blood vessel morphology
+   4. abnormal coat appearance
+   5. abnormal bone marrow morphology
+   6. abnormal penis morphology
+   7. abnormal skin appearance
+   8. abnormal skin coloration
+   9. abnormal spleen morphology
+  10. abnormal survival
+  11. abnormal hemopoiesis
+  12. abnormal lymph node morphology
+  13. abnormal respiration
+  14. abnormal kidney morphology
+  15. abnormal respiratory sounds
+  16. abnormal salivary gland morphology
+  17. abnormal oral mucosa morphology
+  18. abnormal nasal cavity morphology
+  19. abnormal nictitating membrane morphology
+  20. abnormal uterus morphology
+
+=== Category: Molecular / Enzyme Assay Endpoint (415 phrases, 3.0%) ===
+   1. increased serum alkaline phosphatase
+   2. increased ALP activity in lung tissue and/or BALF
+   3. increased B-glucuronidase activity in lung tissue and/or BALF
+   4. altered serum activities of alkaline phosphatase
+   5. altered serum activities of glutamic-pyruvic transaminase
+   6. increased serum glutamic pyruvic transaminase and alkaline phosphatase enzyme levels
+   7. neurological: decreased rbc ache activity
+   8. altered dopamine receptor (caudate-putamen) binding
+   9. hypoactivity
+  10. overactivity
+  11. hyperactivity
+  12. increased circulating alanine transaminase level
+  13. elevated serum glutamic-pyruvic transaminase levels
+  14. decreased activity
+  15. underactivity
+  16. altered plasma alkaline phosphatase activities
+  17. increased circulating alkaline phosphatase level
+  18. increased circulating aspartate transaminase level
+  19. suppression of pre-ACTH cortisol activity
+  20. altered transaminase level
+
+=== Category: Generic / Vague Description (232 phrases, 1.6%) ===
+   1. effect on renal system
+   2. effect on lymph nodes system
+   3. effect on gastrointestinal system
+   4. effect on lung system
+   5. effect on nasal epithelium system
+   6. effect on hepatic system
+   7. effect on neuropathology
+   8. altered organ weight
+   9. effect on visible blood vessels
+  10. effect on piloerection
+  11. effect on ovaries system effect
+  12. effect on kidneys system effect
+  13. effect on edema
+  14. effect on scaling
+  15. effect on spleen system effect
+  16. effect on mandibular lymph nodes system effect
+  17. effect on mesenteric lymph nodes system effect
+  18. regeneration
+  19. effect on focal cardiac nodules of the atrioventricular valve system effect
+  20. effect on adrenal cortical atrophy system effect
+
+=== Category: Pharmacokinetic / Exposure Parameter (10 phrases, 0.1%) ===
+   1. altered limited systemic exposure
+   2. decreased creatinine clearance
+   3. altered creatinine clearance
+   4. plasma: altered very low density lipoprotein (vldl) half-life
+   5. altered half-life parameters
+   6. plasma: cholesterol clearance, hdl
+   7. plasma: altered very low density lipoprotein (vldl) clearance
+   8. urinary: altered kidney creatinine clearance
+   9. urinary: altered kidney creatinine clearance, corrected
+  10. altered systemic exposure
+
+=== Category: Administrative / Text Noise (6 phrases, 0.0%) ===
+   1. -
+   2. na
+   3. hd
+   4. f2:
+   5. p0:
+   6. f1:
+
+=== Category: Study Metadata / Text Block Artifact (0 phrases, 0.0%) ===
+

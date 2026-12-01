@@ -1,0 +1,114 @@
+UNMAPPED PHRASE QUALITATIVE SUMMARY (NBO)
+Total phrases: 15586 | Mapped: 748 (4.80%) | Unmapped: 14838 (95.20%)
+
+=== Category: Other Unmapped Endpoint (13310 phrases, 89.7%) ===
+   1. hepatic system effect
+   2. gastrointestinal system effect
+   3. increased absolute and relative kidney weight
+   4. forestomach hyperplasia
+   5. centrilobular vacuolization
+   6. altered hematological parameters
+   7. respiratory system effect
+   8. nephropathy
+   9. musculoskeletal system effect
+  10. increased sorbitol dehydrogenase
+  11. hepatocyte hypertrophy
+  12. reduced weight
+  13. decreased humoral immunity
+  14. histopathologic kidney lesions
+  15. gastric irritation
+  16. inhibition of brain acetylcholinesterase
+  17. inhibition of erythrocyte and brain acetylcholinesterase
+  18. multifocal color change
+  19. altered developmental
+  20. altered liver weight
+
+=== Category: Negative / Normal Clinical Finding (853 phrases, 5.7%) ===
+   1. abnormal cervical ribs
+   2. abnormal blood vessel morphology
+   3. abnormal survival
+   4. abnormal coat appearance
+   5. abnormal bone marrow morphology
+   6. abnormal penis morphology
+   7. abnormal skin appearance
+   8. abnormal skin coloration
+   9. abnormal spleen morphology
+  10. abnormal hemopoiesis
+  11. abnormal lymph node morphology
+  12. abnormal respiration
+  13. abnormal kidney morphology
+  14. abnormal respiratory sounds
+  15. abnormal salivary gland morphology
+  16. abnormal oral mucosa morphology
+  17. abnormal nasal cavity morphology
+  18. abnormal nictitating membrane morphology
+  19. abnormal uterus morphology
+  20. abnormal trachea gland morphology
+
+=== Category: Molecular / Enzyme Assay Endpoint (414 phrases, 2.8%) ===
+   1. increased serum alkaline phosphatase
+   2. neurological: decreased rbc ache activity
+   3. increased AP activity in lung tissue and/or BALF
+   4. increased ALP activity in lung tissue and/or BALF
+   5. increased B-glucuronidase activity in lung tissue and/or BALF
+   6. altered serum activities of alkaline phosphatase
+   7. altered serum activities of glutamic-pyruvic transaminase
+   8. increased serum glutamic pyruvic transaminase and alkaline phosphatase enzyme levels
+   9. altered dopamine receptor (caudate-putamen) binding
+  10. increased circulating alanine transaminase level
+  11. elevated serum glutamic-pyruvic transaminase levels
+  12. decreased activity
+  13. altered plasma alkaline phosphatase activities
+  14. increased circulating alkaline phosphatase level
+  15. increased circulating aspartate transaminase level
+  16. suppression of pre-ACTH cortisol activity
+  17. altered transaminase level
+  18. elevated hepatic transaminase
+  19. higher alkaline phosphatase activity
+  20. alkaline phosphatase increased
+
+=== Category: Generic / Vague Description (244 phrases, 1.6%) ===
+   1. effect on gastrointestinal system
+   2. effect on hepatic system
+   3. effect on lung system
+   4. effect on lymph nodes system
+   5. effect on nasal epithelium system
+   6. effect on renal system
+   7. altered organ weight
+   8. effect on visible blood vessels
+   9. effect on neuropathology
+  10. effect on spleen system effect
+  11. effect on mandibular lymph nodes system effect
+  12. effect on mesenteric lymph nodes system effect
+  13. effect on ovaries system effect
+  14. effect on clinical signs parameters
+  15. effect on edema
+  16. effect on scaling
+  17. effect on piloerection
+  18. effect on kidneys system effect
+  19. regeneration
+  20. effect on small adrenal glands system effect
+
+=== Category: Pharmacokinetic / Exposure Parameter (11 phrases, 0.1%) ===
+   1. altered limited systemic exposure
+   2. altered toxicokinetics: auc
+   3. decreased creatinine clearance
+   4. altered creatinine clearance
+   5. plasma: altered very low density lipoprotein (vldl) half-life
+   6. plasma: cholesterol clearance, hdl
+   7. altered half-life parameters
+   8. plasma: altered very low density lipoprotein (vldl) clearance
+   9. urinary: altered kidney creatinine clearance
+  10. urinary: altered kidney creatinine clearance, corrected
+  11. altered systemic exposure
+
+=== Category: Administrative / Text Noise (6 phrases, 0.0%) ===
+   1. -
+   2. na
+   3. hd
+   4. p0:
+   5. f1:
+   6. f2:
+
+=== Category: Study Metadata / Text Block Artifact (0 phrases, 0.0%) ===
+

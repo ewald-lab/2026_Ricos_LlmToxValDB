@@ -1,0 +1,110 @@
+UNMAPPED PHRASE QUALITATIVE SUMMARY (SYMP)
+Total phrases: 15586 | Mapped: 7642 (49.03%) | Unmapped: 7944 (50.97%)
+
+=== Category: Other Unmapped Endpoint (6939 phrases, 87.3%) ===
+   1. sperm morphology
+   2. increased sorbitol dehydrogenase
+   3. centrilobular vacuolization
+   4. renal tubule regeneration
+   5. endocrine system effect
+   6. renal tubular regeneration
+   7. inhibition of brain acetylcholinesterase
+   8. inhibition of cholinesterase
+   9. increase in the blood glucose levels
+  10. increased incidence of thyroid hyperplasia
+  11. decrease in thyroid hormone levels
+  12. increase in thyroid tumours
+  13. mammary tumours
+  14. adrenal system effect
+  15. type ii cell hyperplasia
+  16. reduced skull ossification
+  17. low cytochrome oxidase levels
+  18. vacuolation of myelin
+  19. bronchiolo-alveolar hyperplasia
+  20. depressed antibody response
+
+=== Category: Negative / Normal Clinical Finding (502 phrases, 6.3%) ===
+   1. abnormal cervical ribs
+   2. abnormal coat appearance
+   3. abnormal bone marrow morphology
+   4. abnormal penis morphology
+   5. abnormal survival
+   6. abnormal spleen morphology
+   7. abnormal mammary gland morphology
+   8. abnormal trachea gland morphology
+   9. abnormal ovarian follicle morphology
+  10. abnormal blood ion concentration
+  11. abnormal liver morphology
+  12. abnormal adrenal gland morphology
+  13. abnormal heart atrium morphology
+  14. abnormal rectum morphology
+  15. abnormal ventricle endocardium morphology
+  16. abnormal ventricle papillary muscle morphology
+  17. abnormal bowman capsule morphology
+  18. abnormal cyst
+  19. abnormal circulating glucose level
+  20. abnormal gallbladder morphology
+
+=== Category: Molecular / Enzyme Assay Endpoint (366 phrases, 4.6%) ===
+   1. increased B-glucuronidase activity in lung tissue and/or BALF
+   2. increased serum alkaline phosphatase
+   3. altered serum activities of glutamic-pyruvic transaminase
+   4. increased ALP activity in lung tissue and/or BALF
+   5. increased AP activity in lung tissue and/or BALF
+   6. altered dopamine receptor (caudate-putamen) binding
+   7. decreased activity
+   8. elevated serum glutamic-pyruvic transaminase levels
+   9. altered plasma alkaline phosphatase activities
+  10. increased circulating alkaline phosphatase level
+  11. suppression of pre-ACTH cortisol activity
+  12. altered transaminase level
+  13. higher alkaline phosphatase activity
+  14. alkaline phosphatase increased
+  15. decreased circulating alanine transaminase level
+  16. decreased circulating aspartate transaminase level
+  17. decreased circulating alkaline phosphatase level
+  18. broncho-alveolar lavage: interleukin-6
+  19. altered alkaline phosphatase activity
+  20. regulation of succinate dehydrogenase activity
+
+=== Category: Generic / Vague Description (124 phrases, 1.6%) ===
+   1. altered organ weight
+   2. effect on neuropathology
+   3. effect on scaling
+   4. effect on small adrenal glands system effect
+   5. effect on nodule of strangulated mesenteric fat system effect
+   6. effect on cytoplasmic vacuolization in adrenal glands system effect
+   7. effect on fat infiltration of the femur system effect
+   8. regeneration
+   9. effect on focal cardiac nodules of the atrioventricular valve system effect
+  10. effect on thinning of adrenal cortical layers system effect
+  11. effect on uterus glandular development changes system effect
+  12. effect on adrenal cortical atrophy system effect
+  13. effect on testicular atrophy system effect
+  14. effect on mammary development changes system effect
+  15. effect on decreased ovarian follicular development system effect
+  16. effect on hepatic vacuolization system effect
+  17. effect on thymus weight
+  18. effect on adrenal weight
+  19. effect on mortality parameters
+  20. degeneration
+
+=== Category: Pharmacokinetic / Exposure Parameter (7 phrases, 0.1%) ===
+   1. altered limited systemic exposure
+   2. altered toxicokinetics: auc
+   3. plasma: altered very low density lipoprotein (vldl) half-life
+   4. plasma: cholesterol clearance, hdl
+   5. altered half-life parameters
+   6. plasma: altered very low density lipoprotein (vldl) clearance
+   7. altered systemic exposure
+
+=== Category: Administrative / Text Noise (6 phrases, 0.1%) ===
+   1. -
+   2. na
+   3. hd
+   4. p0:
+   5. f1:
+   6. f2:
+
+=== Category: Study Metadata / Text Block Artifact (0 phrases, 0.0%) ===
+
