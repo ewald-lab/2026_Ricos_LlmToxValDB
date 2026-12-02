@@ -1,6 +1,6 @@
 # ToxValDB Phenotype-to-Ontology Pipeline
 
-This directory contains the end-to-end reference implementation of the **HiPO** framework applied to the curation, standardization, and evaluation of toxicological effect descriptions in **ToxValDB**.
+This directory contains the end-to-end reference implementation of the **PhenoWalk** framework applied to the curation, standardization, and evaluation of toxicological effect descriptions in **ToxValDB**.
 
 The pipeline is organized into four sequential stages (`00` to `03`), each designed to be modular and reproducible.
 
@@ -17,10 +17,10 @@ Handles raw data acquisition, curation, guideline standardization, and the creat
 
 ---
 
-### `01.hipo/`
+### `01.phenowalk/`
 Production mapping pipeline matching toxicological effect descriptions to ontology terms via dense retrieval and LLM hierarchy-aware reranking.
-- **`00.hipo_toxvaldb`**: Production-scale mapping of ToxValDB effect phrases against candidate ontologies using RAG and LLM validation.
-- **`01.hipo_guidelines`**: Applies the mapping pipeline to OECD guideline terms and endpoints to support regulatory read-across.
+- **`00.phenowalk_toxvaldb`**: Production-scale mapping of ToxValDB effect phrases against candidate ontologies using RAG and LLM validation.
+- **`01.phenowalk_guidelines`**: Applies the mapping pipeline to OECD guideline terms and endpoints to support regulatory read-across.
 
 ---
 
@@ -44,7 +44,7 @@ Comprehensive computational benchmarking, agreement analysis, and downstream vis
 Central registry of the ontologies the pipeline can run on, with one accessor per language.
 - **`ontologies.json`**: Per-ontology source (local snapshot or URL), rdflib format, root class, tree threshold and database location, plus the canonical order and the named groups that jobs select.
 - **`ontologies.sh`**: Bash accessor for job scripts (`source "${TOXVALDB_ROOT}/config/ontologies.sh"`). Requires `jq`, which it loads from an environment module when the host does not ship it.
-- **`ontology_config.py`**: Python accessor for scripts (`from toxvaldb.config.ontology_config import ontology_ids`), with the repository root on `PYTHONPATH` or `sys.path`, as for `HiPO`.
+- **`ontology_config.py`**: Python accessor for scripts (`from toxvaldb.config.ontology_config import ontology_ids`), with the repository root on `PYTHONPATH` or `sys.path`, as for `PhenoWalk`.
 
 ---
 
@@ -66,7 +66,7 @@ source env-<name>/bin/activate
 | Stage Folder | Environment Script | Virtual Environment Name |
 | :--- | :--- | :--- |
 | `00.data_preparation/` | `install_env.sh` | `env-data-prep` |
-| `01.hipo/` | `install_env.sh` | `env-text-to-onto` |
+| `01.phenowalk/` | `install_env.sh` | `env-text-to-onto` |
 | `02.expert_annotation/` | `install_env.sh` | `env-expert-annot` |
 | `03.evaluation/` | `install_env.sh` | `env-evaluation` |
 

@@ -12,11 +12,11 @@ from typing import Any, Dict, List
 from pathlib import Path
 from tqdm import tqdm
 
-_REPO_ROOT = next((p for p in Path(__file__).resolve().parents if (p / "HiPO" / "model").is_dir()), None)
+_REPO_ROOT = next((p for p in Path(__file__).resolve().parents if (p / "PhenoWalk" / "model").is_dir()), None)
 if _REPO_ROOT and str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-from HiPO.model.llm import extract_reasoning_and_content
+from PhenoWalk.model.llm import extract_reasoning_and_content
 
 def setup_logging(level: int = logging.INFO, stream: Any = sys.stdout, fmt: str = "%(message)s") -> logging.Logger:
     """
@@ -73,11 +73,11 @@ def get_or_create_embeddings(texts: List[str], model_name: str, db_path: str, re
     Returns:
         Dict[str, torch.Tensor]: A dictionary mapping each text to its embedding tensor, or empty dict if return_vectors is False.
     """
-    repo_root = next(p for p in Path(__file__).resolve().parents if (p / "HiPO" / "model").is_dir())
+    repo_root = next(p for p in Path(__file__).resolve().parents if (p / "PhenoWalk" / "model").is_dir())
     if str(repo_root) not in sys.path:
         sys.path.insert(0, str(repo_root))
 
-    from HiPO.model.embeddings import EmbeddingModel
+    from PhenoWalk.model.embeddings import EmbeddingModel
 
     logger = setup_logging()
     path_obj = Path(db_path)

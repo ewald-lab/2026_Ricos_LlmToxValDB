@@ -32,7 +32,7 @@ MODULE_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 EXPERT_ROOT="$(cd "${MODULE_ROOT}/../.." && pwd)"
 TOXVALDB_ROOT="$(cd "${EXPERT_ROOT}/.." && pwd)"
 REPO_ROOT="$(cd "${TOXVALDB_ROOT}/.." && pwd)"
-HIPO_DIR="${REPO_ROOT}/HiPO"
+PHENOWALK_DIR="${REPO_ROOT}/PhenoWalk"
 export PYTHONPATH="${REPO_ROOT}:${PYTHONPATH:-}"
 
 source "${TOXVALDB_ROOT}/cluster_env.sh"
@@ -60,16 +60,16 @@ for ONTOLOGY in hpath mp; do
         --output_file "${MODULE_ROOT}/outputs/test_candidates_${ONTOLOGY}.txt" \
         --output_json "${MODULE_ROOT}/outputs/test_pool_${ONTOLOGY}.json" \
         --target_column TOXICOLOGICAL_EFFECT_LLM_CLEANED \
-        --rag_config "${HIPO_DIR}/config/choice_rag.json" \
+        --rag_config "${PHENOWALK_DIR}/config/choice_rag.json" \
         --target_embedding_db "${TOXVALDB_ROOT}/00.data_preparation/modules/01.preprocess_toxvaldb/outputs/embeddings_db/tox_effects_qwen.db" \
         --ontology_embedding_db "${TOXVALDB_ROOT}/00.data_preparation/modules/02.prepare_ontologies/outputs/qwen/${ONTOLOGY}.db" \
         --output_visualization "${MODULE_ROOT}/figures/test_visualization_${ONTOLOGY}.png" \
         --num_samples 50 \
         --seed 2011 \
-        --model_config "${HIPO_DIR}/config/llm.json" \
+        --model_config "${PHENOWALK_DIR}/config/llm.json" \
         --llm_model "${MODEL}" \
         --base_url "${BASE_URL}" \
-        --system_prompt_file "${TOXVALDB_ROOT}/01.hipo/modules/00.hipo_toxvaldb/config/system_prompt_1.txt" \
+        --system_prompt_file "${TOXVALDB_ROOT}/01.phenowalk/modules/00.phenowalk_toxvaldb/config/system_prompt_1.txt" \
         ${EXTRA_FLAGS}
 
 done

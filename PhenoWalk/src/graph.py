@@ -12,13 +12,13 @@ from langchain_core.output_parsers import PydanticOutputParser
 from langchain_core.runnables import RunnableLambda
 from pydantic import BaseModel, Field
 
-from HiPO.model.embeddings import EmbeddingModel
-from HiPO.model.llm import (
+from PhenoWalk.model.embeddings import EmbeddingModel
+from PhenoWalk.model.llm import (
     _repair_unescaped_quotes,
     clean_llm_output,
     extract_reasoning_and_content,
 )
-from HiPO.model.reranker import CausalReranker
+from PhenoWalk.model.reranker import CausalReranker
 from .utils import setup_logging, load_ontology_embeddings
 
 logger = setup_logging()

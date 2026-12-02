@@ -9,13 +9,13 @@ import polars as pl
 from tqdm import tqdm
 import sqlite3
 
-_REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / "HiPO" / "model").is_dir())
+_REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / "PhenoWalk" / "model").is_dir())
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 from src.utils import load_ontology_embeddings, setup_logging
-from HiPO.model.embeddings import EmbeddingModel
-from HiPO.model.reranker import CausalReranker
+from PhenoWalk.model.embeddings import EmbeddingModel
+from PhenoWalk.model.reranker import CausalReranker
 
 logger = setup_logging()
 

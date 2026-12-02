@@ -18,12 +18,12 @@ from sklearn.cluster import KMeans
 from sklearn.decomposition import PCA
 from tqdm import tqdm
 
-_REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / "HiPO" / "model").is_dir())
+_REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / "PhenoWalk" / "model").is_dir())
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-from HiPO.model.llm import clean_llm_output, get_model, test_model
-from HiPO.model.reranker import CausalReranker
+from PhenoWalk.model.llm import clean_llm_output, get_model, test_model
+from PhenoWalk.model.reranker import CausalReranker
 from src.utils import get_or_create_embeddings, is_valid_description, load_ontology_embeddings, setup_logging
 
 DEFAULT_HF_HOME = os.environ.get("HF_HOME", os.path.join(os.path.expanduser("~"), ".cache", "huggingface"))

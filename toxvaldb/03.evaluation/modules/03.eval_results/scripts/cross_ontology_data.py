@@ -36,7 +36,7 @@ from gen_mapping_success_depth import (  # noqa: E402
 REPO_ROOT = SCRIPT_DIR.parents[3]
 MODEL = "Qwen3.6-35B-A3B-FP8"
 PREPARE_ROOT = REPO_ROOT / "00.data_preparation" / "modules" / "02.prepare_ontologies"
-DEFAULT_MAPPING_DIR = REPO_ROOT / "01.hipo" / "modules" / "00.hipo_toxvaldb" / "outputs"
+DEFAULT_MAPPING_DIR = REPO_ROOT / "01.phenowalk" / "modules" / "00.phenowalk_toxvaldb" / "outputs"
 
 # Graph-walk hop bins used by the origin donuts; RAG hits are hop 0.
 HOP_BINS = ["RAG", "1", "2", "3+"]

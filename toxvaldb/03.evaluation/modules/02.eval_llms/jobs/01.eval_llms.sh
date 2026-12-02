@@ -99,7 +99,7 @@ GLOBAL_DEFINITIONS_DB="${TOXVALDB_ROOT}/00.data_preparation/modules/02.prepare_o
 
 # Other resolved fixed paths
 INPUT_FILE="${EVAL_ROOT}/modules/01.eval_experts/outputs/Expanded_average_human.csv"
-MODEL_CONFIG="${REPO_ROOT}/HiPO/config/models/${MODEL}.json"
+MODEL_CONFIG="${REPO_ROOT}/PhenoWalk/config/models/${MODEL}.json"
 TARGET_EMBEDDING_DB="${MODULE_ROOT}/outputs/tox_effects_embeddings_${EMBED_DIR}.db"
 CANDIDATE_POOL_FILE="${TOXVALDB_ROOT}/02.expert_annotation/modules/01.create_form/outputs/expert_annotation_${ONTOLOGY}.html"
 

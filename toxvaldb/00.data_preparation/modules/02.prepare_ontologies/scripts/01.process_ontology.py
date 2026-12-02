@@ -16,12 +16,12 @@ import sys
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 
-_REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / "HiPO" / "model").is_dir())
+_REPO_ROOT = next(p for p in Path(__file__).resolve().parents if (p / "PhenoWalk" / "model").is_dir())
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-from HiPO.model.llm import extract_reasoning_and_content, get_model, test_model
-from HiPO.model.embeddings import EmbeddingModel
+from PhenoWalk.model.llm import extract_reasoning_and_content, get_model, test_model
+from PhenoWalk.model.embeddings import EmbeddingModel
 from src.utils import setup_logging, sanitize_name
 
 DEFAULT_HF_HOME = os.environ.get("HF_HOME", os.path.expanduser("~/.cache/huggingface"))

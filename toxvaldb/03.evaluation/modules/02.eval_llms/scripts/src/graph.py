@@ -12,12 +12,12 @@ from langchain_core.runnables import RunnableLambda
 from pydantic import BaseModel, Field
 from langchain_core.callbacks import BaseCallbackHandler
 
-_REPO_ROOT = next((p for p in Path(__file__).resolve().parents if (p / "HiPO" / "model").is_dir()), None)
+_REPO_ROOT = next((p for p in Path(__file__).resolve().parents if (p / "PhenoWalk" / "model").is_dir()), None)
 if _REPO_ROOT and str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-from HiPO.model.llm import _repair_unescaped_quotes, clean_llm_output
-from HiPO.src.utils import setup_logging, load_ontology_embeddings
+from PhenoWalk.model.llm import _repair_unescaped_quotes, clean_llm_output
+from PhenoWalk.src.utils import setup_logging, load_ontology_embeddings
 
 logger = setup_logging()
 

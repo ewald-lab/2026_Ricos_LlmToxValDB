@@ -8,18 +8,18 @@ from jinja2 import Environment
 from langchain_core.messages import AIMessage
 from langchain_core.runnables import RunnableLambda
 
-from HiPO.model.llm import (
+from PhenoWalk.model.llm import (
     ReasoningChatOpenAI,
     clean_llm_output,
     extract_reasoning_and_content,
     test_model,
 )
-from HiPO.model.reranker import (
+from PhenoWalk.model.reranker import (
     DEFAULT_RERANKER_SYSTEM_INSTRUCTION,
     build_reranker_prompt_spec,
     validate_reranker_architecture,
 )
-from HiPO.src.graph import TextToOntoGraph
+from PhenoWalk.src.graph import TextToOntoGraph
 
 
 class _DummyTokenizer:
@@ -266,7 +266,7 @@ class ReasoningAndCleanerTests(unittest.TestCase):
     def test_graph_mode2_preserves_thinking_trace_in_reasoning(self):
         from langchain_core.output_parsers import PydanticOutputParser
         from langchain_core.prompts import ChatPromptTemplate
-        from HiPO.src.graph import BatchVerificationResult
+        from PhenoWalk.src.graph import BatchVerificationResult
 
         graph = object.__new__(TextToOntoGraph)
         graph.max_retries = 2
@@ -309,11 +309,11 @@ class ReasoningAndCleanerTests(unittest.TestCase):
         self.assertEqual(results, {"MP:n1": 1})
         self.assertEqual(trace[0]["runs"][0]["thinking"], "Checked hierarchy and synonyms carefully.")
 
-    def test_hipo_cli_mode_overrides_choice_llm_and_thinking_preset_keeps_served_model(self):
+    def test_phenowalk_cli_mode_overrides_choice_llm_and_thinking_preset_keeps_served_model(self):
         import argparse
         import tempfile
         from unittest.mock import patch
-        from HiPO import hipo
+        from PhenoWalk import phenowalk
 
         with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as tf:
             json.dump({"model": "Qwen3.6-35B-A3B-FP8", "mode": 2, "consensus_runs": 1, "ontology_definitions": True}, tf)
@@ -330,7 +330,7 @@ class ReasoningAndCleanerTests(unittest.TestCase):
                 reasoning_file="/tmp/reason_{MODEL}.json",
                 system_prompt_file="/tmp/system_prompt_{MODE}.txt",
             )
-            hipo.load_llm_config(args_override)
+            phenowalk.load_llm_config(args_override)
             self.assertEqual(args_override.mode, 1)
             self.assertEqual(args_override.consensus_runs, 1)
             self.assertTrue(args_override.ontology_definitions)
@@ -346,7 +346,7 @@ class ReasoningAndCleanerTests(unittest.TestCase):
                 reasoning_file="/tmp/reason_{MODEL}.json",
                 system_prompt_file="/tmp/system_prompt_{MODE}.txt",
             )
-            hipo.load_llm_config(args_default)
+            phenowalk.load_llm_config(args_default)
             self.assertEqual(args_default.mode, 2)
             self.assertEqual(args_default.model, "Qwen3.6-35B-A3B-FP8")
         finally:
@@ -363,8 +363,8 @@ class ReasoningAndCleanerTests(unittest.TestCase):
             captured.update(kwargs)
             return object()
 
-        with patch.object(hipo, "get_model", side_effect=fake_get_model), patch.object(hipo, "test_model", return_value=True):
-            hipo.init_llm(init_args)
+        with patch.object(phenowalk, "get_model", side_effect=fake_get_model), patch.object(phenowalk, "test_model", return_value=True):
+            phenowalk.init_llm(init_args)
         self.assertEqual(captured["model"], "Qwen3.6-27B-FP8")
         self.assertEqual(captured["extra_body"]["chat_template_kwargs"]["enable_thinking"], True)
 

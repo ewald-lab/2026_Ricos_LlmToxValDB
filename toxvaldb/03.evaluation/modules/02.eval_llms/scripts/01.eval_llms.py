@@ -18,10 +18,10 @@ if str(REPO_ROOT) not in sys.path:
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.append(str(SCRIPT_DIR))
 
-from HiPO.src.utils import (
+from PhenoWalk.src.utils import (
     setup_logging, is_valid_description, load_ontology_nodes
 )
-from HiPO.model.llm import get_model, test_model
+from PhenoWalk.model.llm import get_model, test_model
 from src.graph import TextToOntoGraph
 
 logger = setup_logging()

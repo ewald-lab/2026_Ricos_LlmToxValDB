@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="440" viewBox="0 0 1420 440" role="img" aria-labelledby="title desc">
+  <title id="title">PhenoWalk</title>
+  <desc id="desc">PhenoWalk logo with walking figure k and an organic ontology traversal trail illustrating Scenario 1 (green dotted arrow from accepted to queued child) and Scenario 2 (red dotted arrow from rejected to queued parent).</desc>
+  <defs>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3cc55f"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+  
+  <text x="45" y="275" font-family="SuperClarendon, Georgia, 'Times New Roman', serif" font-weight="700" font-size="200" letter-spacing="-2" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" paint-order="stroke">PhenoWal</text>
+  <text x="45" y="275" font-family="SuperClarendon, Georgia, 'Times New Roman', serif" font-weight="700" font-size="200" letter-spacing="-2" fill="none" stroke="#111111" stroke-width="7" stroke-linejoin="round" paint-order="stroke">PhenoWal</text>
+  <text x="45" y="275" font-family="SuperClarendon, Georgia, 'Times New Roman', serif" font-weight="700" font-size="200" letter-spacing="-2" fill="#0e5a9e" stroke="none">PhenoWal</text>
+  
+  <g transform="translate(1222,75)">
+    <g fill="#FFFFFF" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 40 70 L 30 130 M 30 130 L 18 168 L 10 194 M 30 130 L 66 154 L 94 194 M 37 92 L 68 106 L 96 76" fill="none" stroke-width="36"/>
+      <circle cx="48" cy="36" r="25.5"/>
+    </g>
+    <g fill="#111111" stroke="#111111" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 40 70 L 30 130 M 30 130 L 18 168 L 10 194 M 30 130 L 66 154 L 94 194 M 37 92 L 68 106 L 96 76" fill="none" stroke-width="29"/>
+      <circle cx="48" cy="36" r="22"/>
+    </g>
+    <g fill="#0e5a9e" stroke="#0e5a9e" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 40 70 L 30 130 M 30 130 L 18 168 L 10 194 M 30 130 L 66 154 L 94 194 M 37 92 L 68 106 L 96 76" fill="none" stroke-width="22"/>
+      <circle cx="48" cy="36" r="18.5"/>
+    </g>
+  </g>
+  <g>
+    <!-- Unified white outer halo for dark backgrounds -->
+    <g fill="#FFFFFF" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 90 358 C 210 315, 290 315, 410 358 C 530 401, 610 401, 730 358 C 850 315, 930 315, 1050 358 C 1150 394, 1230 376, 1315 342" fill="none" stroke-width="10"/>
+      <path d="M 250 326 C 280 352, 305 385, 345 395" fill="none" stroke-width="10"/>
+      <path d="M 584 378 Q 612 350 644 334" fill="none" stroke-width="10"/>
+      <path d="M 979 387 Q 945 370 909 341" fill="none" stroke-width="10"/>
+      <circle cx="90" cy="358" r="20"/>
+      <circle cx="250" cy="326" r="20"/>
+      <circle cx="345" cy="395" r="20"/>
+      <circle cx="570" cy="390" r="20"/>
+      <circle cx="665" cy="326" r="20"/>
+      <circle cx="890" cy="326" r="20"/>
+      <circle cx="995" cy="395" r="20"/>
+      <circle cx="1145" cy="374" r="20"/>
+      <circle cx="1315" cy="342" r="20"/>
+    </g>
+    <!-- Solid black ontology edges -->
+    <g fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 90 358 C 210 315, 290 315, 410 358 C 530 401, 610 401, 730 358 C 850 315, 930 315, 1050 358 C 1150 394, 1230 376, 1315 342"/>
+      <path d="M 250 326 C 280 352, 305 385, 345 395"/>
+    </g>
+    <!-- Scenario 1 & 2 dotted colored arrows -->
+    <path d="M 584 378 Q 612 350 644 334" fill="none" stroke="#3cc55f" stroke-width="4" stroke-dasharray="5,6" stroke-linecap="round" marker-end="url(#arrow-green)"/>
+    <path d="M 979 387 Q 945 370 909 341" fill="none" stroke="#ef4444" stroke-width="4" stroke-dasharray="5,6" stroke-linecap="round" marker-end="url(#arrow-red)"/>
+    <!-- Uniform-size ontology nodes -->
+    <circle cx="90" cy="358" r="16" fill="#24803d" stroke="#111111" stroke-width="3.5"/>
+    <circle cx="250" cy="326" r="16" fill="#24803d" stroke="#111111" stroke-width="3.5"/>
+    <circle cx="345" cy="395" r="16" fill="#FFFFFF" stroke="#111111" stroke-width="3.5"/>
+    <circle cx="570" cy="390" r="16" fill="#3cc55f" stroke="#111111" stroke-width="3.5"/>
+    <circle cx="665" cy="326" r="16" fill="#dfd3e8" stroke="#111111" stroke-width="3.5"/>
+    <circle cx="890" cy="326" r="16" fill="#dfd3e8" stroke="#111111" stroke-width="3.5"/>
+    <circle cx="995" cy="395" r="16" fill="#ef4444" stroke="#111111" stroke-width="3.5"/>
+    <circle cx="1145" cy="374" r="16" fill="#FFFFFF" stroke="#111111" stroke-width="3.5"/>
+    <circle cx="1315" cy="342" r="16" fill="#FFFFFF" stroke="#111111" stroke-width="3.5"/>
+  </g>
+</svg>

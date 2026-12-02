@@ -237,8 +237,8 @@ def main() -> None:
         args.consensus_runs = best_config.get("consensus_runs", 1)
         
         if not args.model_config:
-            model_config_path = REPO_ROOT / "HiPO" / "config" / "models" / f"{model}.json"
-            fallback_config_path = REPO_ROOT / "HiPO" / "config" / "llm.json"
+            model_config_path = REPO_ROOT / "PhenoWalk" / "config" / "models" / f"{model}.json"
+            fallback_config_path = REPO_ROOT / "PhenoWalk" / "config" / "llm.json"
             if model_config_path.exists():
                 args.model_config = str(model_config_path)
             elif fallback_config_path.exists():
@@ -263,7 +263,7 @@ def main() -> None:
         if args.base_url and "PORT" in args.base_url:
             args.base_url = args.base_url.replace("PORT", port)
 
-    from HiPO.model.llm import get_model, test_model
+    from PhenoWalk.model.llm import get_model, test_model
 
     # Keep the same HuggingFace/cache defaults used by the rest of the project,
     # while still allowing environment variables or CLI arguments to override them.

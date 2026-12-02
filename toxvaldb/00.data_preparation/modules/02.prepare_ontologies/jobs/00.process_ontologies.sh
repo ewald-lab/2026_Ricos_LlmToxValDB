@@ -41,7 +41,7 @@ MODEL_OVERRIDE="${5:-}"
 if [ -z "$ENDPOINT" ] || [ -z "$MODEL_CONFIG" ]; then
     echo "Error: Both host/base_url and model_config are required."
     echo "Usage: sbatch $0 <host|base_url> <model_config> [port] [ontology] [model_override]"
-    echo "Example: sbatch $0 http://localhost:8000/v1 HiPO/config/models/Qwen3.6-35B-A3B-FP8.json 8000 mp"
+    echo "Example: sbatch $0 http://localhost:8000/v1 PhenoWalk/config/models/Qwen3.6-35B-A3B-FP8.json 8000 mp"
     exit 1
 fi
 

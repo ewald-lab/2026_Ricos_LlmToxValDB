@@ -9,7 +9,7 @@ so it lives there rather than being mirrored here speculatively.
 
 Usage, from any script that already has the repository root on sys.path (the
 job scripts export it as PYTHONPATH, and the stage scripts insert REPO_ROOT, to
-import HiPO):
+import PhenoWalk):
 
     from toxvaldb.config.ontology_config import ontology_ids
 

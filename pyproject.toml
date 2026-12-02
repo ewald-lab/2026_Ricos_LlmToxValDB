@@ -1,6 +1,6 @@
 [tool.ruff]
 line-length = 120
-src = ["HiPO", "toxvaldb"]
+src = ["PhenoWalk", "toxvaldb"]
 target-version = "py312"
 include = ["pyproject.toml", "**/*.py"]
 

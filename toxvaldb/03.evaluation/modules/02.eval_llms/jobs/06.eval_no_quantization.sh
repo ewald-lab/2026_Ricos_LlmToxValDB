@@ -73,7 +73,7 @@ case $INDEX in
 esac
 
 BASE_URL="${BASE_URL:-$(resolve_base_url "${ENDPOINT}" "${PORT}")}"
-MODEL_CONFIG="${REPO_ROOT}/HiPO/config/models/${MODEL}.json"
+MODEL_CONFIG="${REPO_ROOT}/PhenoWalk/config/models/${MODEL}.json"
 
 OUT_FOLDER="${MODULE_ROOT}/outputs/no_quantization"
 mkdir -p "${OUT_FOLDER}"

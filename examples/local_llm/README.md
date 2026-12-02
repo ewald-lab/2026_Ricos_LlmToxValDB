@@ -1,8 +1,8 @@
 # Local LLM Deployment with vLLM
 
-**HiPO** communicates with any OpenAI-compatible chat completions endpoint via [`HiPO/model/llm.py`](../../HiPO/model/llm.py) (`get_model`). You can point `--base_url` and `--model_config` to a hosted API or run open-weights models locally using **vLLM**.
+**PhenoWalk** communicates with any OpenAI-compatible chat completions endpoint via [`PhenoWalk/model/llm.py`](../../PhenoWalk/model/llm.py) (`get_model`). You can point `--base_url` and `--model_config` to a hosted API or run open-weights models locally using **vLLM**.
 
-Pre-configured client JSONs for all benchmarked models live in [`HiPO/config/models/`](../../HiPO/config/models), and the default production template is [`HiPO/config/llm.json`](../../HiPO/config/llm.json).
+Pre-configured client JSONs for all benchmarked models live in [`PhenoWalk/config/models/`](../../PhenoWalk/config/models), and the default production template is [`PhenoWalk/config/llm.json`](../../PhenoWalk/config/llm.json).
 
 > [!NOTE]
 > Serving models locally with vLLM requires **Linux + an NVIDIA GPU with CUDA**. On GPU-limited machines you can use a smaller open-weights model (such as `openai/gpt-oss-20b` or `Qwen/Qwen3-8B`), or point `--model_config` directly to a hosted API provider (`openai`, `anthropic`, etc.).
@@ -15,7 +15,7 @@ Create an isolated virtual environment and install `vllm` together with `hugging
 
 ```bash
 cd examples/local_llm
-chmod +x install_vllm.sh serve_vllm.sh run_hipo_example.sh
+chmod +x install_vllm.sh serve_vllm.sh run_phenowalk_example.sh
 ./install_vllm.sh
 ```
 
@@ -72,7 +72,7 @@ PORT=8000 TP_SIZE=1 MAX_MODEL_LEN=16384 ./serve_vllm.sh ./models/Qwen3.6-35B-A3B
 
 ```bash
 #!/bin/bash
-#SBATCH --job-name=hipo_vllm
+#SBATCH --job-name=phenowalk_vllm
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
@@ -97,40 +97,40 @@ curl -sf http://localhost:8000/v1/models
 
 ---
 
-## Step 4: Connect and Run HiPO
+## Step 4: Connect and Run PhenoWalk
 
 ### 4.1 Verify Client Connectivity
 
-Ensure your HiPO environment (`toxvaldb/01.hipo/env-text-to-onto`) is active, then verify both the HTTP endpoint and LangChain model initialization without needing an ontology DB yet:
+Ensure your PhenoWalk environment (`toxvaldb/01.phenowalk/env-text-to-onto`) is active, then verify both the HTTP endpoint and LangChain model initialization without needing an ontology DB yet:
 
 ```bash
-./run_hipo_example.sh --check-only --base-url http://localhost:8000/v1
+./run_phenowalk_example.sh --check-only --base-url http://localhost:8000/v1
 ```
 
-### 4.2 Run HiPO on the Toy Input
+### 4.2 Run PhenoWalk on the Toy Input
 
 Once you have built an ontology embedding database with [`01.process_ontology.py`](../../toxvaldb/00.data_preparation/modules/02.prepare_ontologies/scripts/01.process_ontology.py), run the 5-row example in [`sample_effects.tsv`](sample_effects.tsv):
 
 ```bash
-./run_hipo_example.sh \
+./run_phenowalk_example.sh \
     --base-url http://localhost:8000/v1 \
-    --model-config ../../HiPO/config/models/Qwen3.6-35B-A3B-FP8.json \
+    --model-config ../../PhenoWalk/config/models/Qwen3.6-35B-A3B-FP8.json \
     --ontology mp \
     --ontology-db /path/to/mp.db
 ```
 
 > [!TIP]
-> The `"model"` field in your `--model_config` JSON (or the `--model` CLI flag) must match the server's `--served-model-name`. When testing custom models via `./serve_vllm.sh Qwen/Qwen3-8B`, pass `--model Qwen3-8B` or create a custom JSON in `HiPO/config/models/`.
+> The `"model"` field in your `--model_config` JSON (or the `--model` CLI flag) must match the server's `--served-model-name`. When testing custom models via `./serve_vllm.sh Qwen/Qwen3-8B`, pass `--model Qwen3-8B` or create a custom JSON in `PhenoWalk/config/models/`.
 
 ---
 
 ## Recommendations: Normal vs. Thinking Models
 
-HiPO supports both **standard (non-thinking)** and **reasoning (`thinking`)** configurations against the same served model checkpoint (e.g., `Qwen/Qwen3.6-35B-A3B-FP8` or `Qwen/Qwen3.6-27B-FP8`), toggled client-side via `extra_body.chat_template_kwargs.enable_thinking` in [`HiPO/config/models/`](../../HiPO/config/models/).
+PhenoWalk supports both **standard (non-thinking)** and **reasoning (`thinking`)** configurations against the same served model checkpoint (e.g., `Qwen/Qwen3.6-35B-A3B-FP8` or `Qwen/Qwen3.6-27B-FP8`), toggled client-side via `extra_body.chat_template_kwargs.enable_thinking` in [`PhenoWalk/config/models/`](../../PhenoWalk/config/models/).
 
 | Setting | Normal (Non-Thinking) | Thinking Mode |
 | :--- | :--- | :--- |
-| **Client preset example** | [`Qwen3.6-35B-A3B-FP8.json`](../../HiPO/config/models/Qwen3.6-35B-A3B-FP8.json) | [`Qwen3.6-35B-A3B-FP8-thinking.json`](../../HiPO/config/models/Qwen3.6-35B-A3B-FP8-thinking.json) / [`Qwen3.6-27B-FP8-thinking.json`](../../HiPO/config/models/Qwen3.6-27B-FP8-thinking.json) |
+| **Client preset example** | [`Qwen3.6-35B-A3B-FP8.json`](../../PhenoWalk/config/models/Qwen3.6-35B-A3B-FP8.json) | [`Qwen3.6-35B-A3B-FP8-thinking.json`](../../PhenoWalk/config/models/Qwen3.6-35B-A3B-FP8-thinking.json) / [`Qwen3.6-27B-FP8-thinking.json`](../../PhenoWalk/config/models/Qwen3.6-27B-FP8-thinking.json) |
 | **vLLM `MAX_MODEL_LEN`** | `8192` min / `16384` recommended (with `--ontology_definitions`) | `32768` min / `65536` recommended |
 | **vLLM `--reasoning-parser`** | `qwen3` (default in [`serve_vllm.sh`](serve_vllm.sh)) | `qwen3` (required to separate `reasoning` / `reasoning_content` cleanly) |
 | **Client `max_tokens`** | `4096` | `8192`–`16384` (shared between reasoning trace and final JSON) |
@@ -142,11 +142,11 @@ HiPO supports both **standard (non-thinking)** and **reasoning (`thinking`)** co
 
 In vLLM, `--max-model-len` is the **combined ceiling** for input + output (`prompt_tokens + max_tokens <= MAX_MODEL_LEN`):
 
-- **Why `8192` is not enough for thinking mode**: `serve_vllm.sh` defaults `MAX_MODEL_LEN` to `8192` for quick smoke tests, whereas thinking presets request `max_tokens: 8192` (or `16384` for `27B-thinking`) because reasoning tokens and the final JSON answer share the same `max_tokens` budget. With typical HiPO prompts (system instructions, Pydantic schema, RAG candidates, hierarchy paths, and `--ontology_definitions`), `prompt_tokens + max_tokens` exceeds `8192` and triggers context-length errors (forcing HiPO's retry logic to clamp `max_tokens` tightly).
+- **Why `8192` is not enough for thinking mode**: `serve_vllm.sh` defaults `MAX_MODEL_LEN` to `8192` for quick smoke tests, whereas thinking presets request `max_tokens: 8192` (or `16384` for `27B-thinking`) because reasoning tokens and the final JSON answer share the same `max_tokens` budget. With typical PhenoWalk prompts (system instructions, Pydantic schema, RAG candidates, hierarchy paths, and `--ontology_definitions`), `prompt_tokens + max_tokens` exceeds `8192` and triggers context-length errors (forcing PhenoWalk's retry logic to clamp `max_tokens` tightly).
 - **Recommended deployment lengths**:
     - **Normal models**: `MAX_MODEL_LEN=8192` works for short prompts, while `16384` gives comfortable headroom when `--ontology_definitions` is enabled.
     - **Thinking models**: deploy with at least `MAX_MODEL_LEN=32768`, and prefer **`MAX_MODEL_LEN=65536`** when GPU VRAM allows so long reasoning traces (often tens of thousands of characters) and rich ontology-definition prompts do not hit context limits or truncate outputs (`finish_reason="length"`).
-- **Reasoning parser & traces**: keep `--reasoning-parser qwen3` enabled in vLLM for Qwen3/3.6 models. HiPO extracts both separated `reasoning`/`reasoning_content` fields and inline `<think>...</think>` blocks, storing them under `"thinking"` in `--reasoning_file` and recovering automatically if occasional calls truncate or loop.
+- **Reasoning parser & traces**: keep `--reasoning-parser qwen3` enabled in vLLM for Qwen3/3.6 models. PhenoWalk extracts both separated `reasoning`/`reasoning_content` fields and inline `<think>...</think>` blocks, storing them under `"thinking"` in `--reasoning_file` and recovering automatically if occasional calls truncate or loop.
 
 ### 2. Speed and Multi-GPU Scaling
 
@@ -154,7 +154,7 @@ In vLLM, `--max-model-len` is the **combined ceiling** for input + output (`prom
 - **Deploying across multiple GPUs speeds up vLLM significantly**:
     - Running vLLM with **`TP_SIZE=2` (or higher)** via `--tensor-parallel-size` spreads model weights and increases aggregate memory bandwidth and available VRAM for the KV cache.
     - More KV cache headroom lets vLLM keep `MAX_MODEL_LEN=65536` active across high concurrent batches (`--descriptions_concurrency 64` / `max_concurrency: 64`) without request preemption or queueing bottlenecks.
-    - On a **single GPU** with thinking enabled and a large context window (`32768`–`65536`), reduce `max_concurrency` in your model JSON (and `--descriptions_concurrency` in `hipo.py`, e.g., to `16`–`32`) if KV cache usage nears 100%.
+    - On a **single GPU** with thinking enabled and a large context window (`32768`–`65536`), reduce `max_concurrency` in your model JSON (and `--descriptions_concurrency` in `phenowalk.py`, e.g., to `16`–`32`) if KV cache usage nears 100%.
 
 ### 3. Example Launch Commands
 
@@ -163,9 +163,9 @@ In vLLM, `--max-model-len` is the **combined ceiling** for input + output (`prom
 ```bash
 MAX_MODEL_LEN=16384 TP_SIZE=1 ./serve_vllm.sh Qwen/Qwen3.6-35B-A3B-FP8
 
-./run_hipo_example.sh \
+./run_phenowalk_example.sh \
     --base-url http://localhost:8000/v1 \
-    --model-config ../../HiPO/config/models/Qwen3.6-35B-A3B-FP8.json \
+    --model-config ../../PhenoWalk/config/models/Qwen3.6-35B-A3B-FP8.json \
     --ontology mp \
     --ontology-db /path/to/mp.db
 ```
@@ -175,9 +175,9 @@ MAX_MODEL_LEN=16384 TP_SIZE=1 ./serve_vllm.sh Qwen/Qwen3.6-35B-A3B-FP8
 ```bash
 MAX_MODEL_LEN=65536 TP_SIZE=2 ./serve_vllm.sh Qwen/Qwen3.6-35B-A3B-FP8
 
-./run_hipo_example.sh \
+./run_phenowalk_example.sh \
     --base-url http://localhost:8000/v1 \
-    --model-config ../../HiPO/config/models/Qwen3.6-35B-A3B-FP8-thinking.json \
+    --model-config ../../PhenoWalk/config/models/Qwen3.6-35B-A3B-FP8-thinking.json \
     --ontology mp \
     --ontology-db /path/to/mp.db
 ```

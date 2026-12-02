@@ -32,7 +32,7 @@ else
 fi
 
 SCRIPTS="${REPO_ROOT}/03.evaluation/modules/03.eval_results/scripts"
-MAPPING_DIR="${MAPPING_DIR:-${REPO_ROOT}/01.hipo/modules/00.hipo_toxvaldb/outputs}"
+MAPPING_DIR="${MAPPING_DIR:-${REPO_ROOT}/01.phenowalk/modules/00.phenowalk_toxvaldb/outputs}"
 OUTPUT_DIR="${OUTPUT_DIR:-${REPO_ROOT}/03.evaluation/modules/03.eval_results/outputs/cross_ontology}"
 
 REBUILD_DATA=""

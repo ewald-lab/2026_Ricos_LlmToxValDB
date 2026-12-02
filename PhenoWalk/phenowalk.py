@@ -12,14 +12,14 @@ import polars as pl
 import torch
 from tqdm import tqdm
 
-# Ensure repository root resolves when invoking hipo.py from any working directory
+# Ensure repository root resolves when invoking phenowalk.py from any working directory
 REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from HiPO.model.llm import get_model, test_model
-from HiPO.src.graph import TextToOntoGraph
-from HiPO.src.utils import (
+from PhenoWalk.model.llm import get_model, test_model
+from PhenoWalk.src.graph import TextToOntoGraph
+from PhenoWalk.src.utils import (
     check_run_settings,
     delete_backup_chunks,
     file_sha256,
@@ -71,7 +71,7 @@ def arg_parser() -> argparse.Namespace:
     Returns:
         argparse.Namespace: The parsed command-line arguments namespace.
     """
-    parser = argparse.ArgumentParser(description="HiPO: Text to Ontology LLM Classifier")
+    parser = argparse.ArgumentParser(description="PhenoWalk: Text to Ontology LLM Classifier")
 
     # --- File I/O & Columns ---
     parser.add_argument("--input_file", required=True, help="Path to input TSV/CSV file.")
@@ -97,7 +97,7 @@ def arg_parser() -> argparse.Namespace:
     parser.add_argument("--context_ontology_file", default=None, help="Path to text file containing context information about the ontology.")
 
     # --- Embedding & Database Configuration ---
-    parser.add_argument("--rag_config", default=None, help="Path to RAG configuration JSON file (defaults to HiPO/config/rag.json).")
+    parser.add_argument("--rag_config", default=None, help="Path to RAG configuration JSON file (defaults to PhenoWalk/config/rag.json).")
     parser.add_argument("--embeddings_model_id", default="qwen", help="Identifier for the model configuration in RAG config (e.g., qwen, nemotron)")
     parser.add_argument("--ontology_embedding_db", required=True, help="Path to ontology embeddings database.")
     parser.add_argument("--target_embedding_db", default="", help="Path to save embedding database for target column.")

@@ -24,11 +24,11 @@ else
 fi
 
 MODULE_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
-HIPO_ROOT="$(cd "${MODULE_ROOT}/../.." && pwd)"
-TOXVALDB_ROOT="$(cd "${HIPO_ROOT}/.." && pwd)"
+PHENOWALK_ROOT="$(cd "${MODULE_ROOT}/../.." && pwd)"
+TOXVALDB_ROOT="$(cd "${PHENOWALK_ROOT}/.." && pwd)"
 REPO_ROOT="$(cd "${TOXVALDB_ROOT}/.." && pwd)"
-HIPO_DIR="${REPO_ROOT}/HiPO"
-DATA_PREP_ROOT="$(cd "${HIPO_ROOT}/../00.data_preparation" && pwd)"
+PHENOWALK_DIR="${REPO_ROOT}/PhenoWalk"
+DATA_PREP_ROOT="$(cd "${PHENOWALK_ROOT}/../00.data_preparation" && pwd)"
 
 export PYTHONPATH="${REPO_ROOT}:${SCRIPT_DIR}/../scripts:${PYTHONPATH}"
 
@@ -82,7 +82,7 @@ export HF_HOME="${HF_HOME:-${HOME}/.cache/huggingface}"
 
 setup_cluster_env cuda/12.8.0 gcc
 
-source "${HIPO_ROOT}/env-text-to-onto/bin/activate"
+source "${PHENOWALK_ROOT}/env-text-to-onto/bin/activate"
 
 mkdir -p "${MODULE_ROOT}/outputs"
 mkdir -p "${SCRIPT_DIR}/logs"

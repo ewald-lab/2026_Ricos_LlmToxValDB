@@ -42,7 +42,7 @@ if [ -z "${ONTOLOGY}" ]; then
     exit 1
 fi
 
-MAPPING_DIR="${MAPPING_DIR:-${REPO_ROOT}/01.hipo/modules/00.hipo_toxvaldb/outputs}"
+MAPPING_DIR="${MAPPING_DIR:-${REPO_ROOT}/01.phenowalk/modules/00.phenowalk_toxvaldb/outputs}"
 JSON_FILE="${MAPPING_DIR}/ToxValDB_Reasoning_${ONTOLOGY}_Qwen3.6-35B-A3B-FP8.json"
 OUTPUT_DIR="${OUTPUT_DIR:-${REPO_ROOT}/03.evaluation/modules/03.eval_results/outputs}/${ONTOLOGY}"
 

@@ -5,7 +5,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 
 BASE_URL="${BASE_URL:-http://localhost:8000/v1}"
-MODEL_CONFIG="${MODEL_CONFIG:-${REPO_ROOT}/HiPO/config/models/Qwen3.6-35B-A3B-FP8.json}"
+MODEL_CONFIG="${MODEL_CONFIG:-${REPO_ROOT}/PhenoWalk/config/models/Qwen3.6-35B-A3B-FP8.json}"
 ONTOLOGY="${ONTOLOGY:-mp}"
 ONTOLOGY_DB="${ONTOLOGY_DB:-}"
 GLOBAL_DEFINITIONS_DB="${GLOBAL_DEFINITIONS_DB:-}"
@@ -49,10 +49,10 @@ while [ "$#" -gt 0 ]; do
     esac
 done
 
-HIPO_ENV="${REPO_ROOT}/toxvaldb/01.hipo/env-text-to-onto/bin/activate"
-if [ -z "${VIRTUAL_ENV:-}" ] && [ -f "${HIPO_ENV}" ]; then
+PHENOWALK_ENV="${REPO_ROOT}/toxvaldb/01.phenowalk/env-text-to-onto/bin/activate"
+if [ -z "${VIRTUAL_ENV:-}" ] && [ -f "${PHENOWALK_ENV}" ]; then
     # shellcheck disable=SC1091
-    source "${HIPO_ENV}"
+    source "${PHENOWALK_ENV}"
 fi
 
 PYTHON_BIN="${PYTHON_BIN:-python3}"
@@ -65,11 +65,11 @@ if ! curl -sf "${BASE_URL}/models" >/dev/null; then
     exit 1
 fi
 
-echo "2. Verifying HiPO LLM client configuration: ${MODEL_CONFIG}"
+echo "2. Verifying PhenoWalk LLM client configuration: ${MODEL_CONFIG}"
 "${PYTHON_BIN}" - "${MODEL_CONFIG}" "${BASE_URL}" <<'PY'
 import json
 import sys
-from HiPO.model.llm import get_model, test_model
+from PhenoWalk.model.llm import get_model, test_model
 
 config_path, base_url = sys.argv[1], sys.argv[2]
 with open(config_path, "r", encoding="utf-8") as f:
@@ -96,7 +96,7 @@ fi
 if [ -z "${ONTOLOGY_DB}" ] || [ ! -f "${ONTOLOGY_DB}" ]; then
     echo ""
     echo "Connectivity succeeded, but no ontology embedding DB was provided/found."
-    echo "To run the full HiPO example, first build an ontology DB with:"
+    echo "To run the full PhenoWalk example, first build an ontology DB with:"
     echo "  toxvaldb/00.data_preparation/modules/02.prepare_ontologies/scripts/01.process_ontology.py"
     echo "Then re-run with:"
     echo "  $0 --ontology-db /path/to/${ONTOLOGY}.db"
@@ -106,12 +106,12 @@ fi
 mkdir -p "${OUTPUT_DIR}"
 
 CMD=(
-    "${PYTHON_BIN}" "${REPO_ROOT}/HiPO/hipo.py"
+    "${PYTHON_BIN}" "${REPO_ROOT}/PhenoWalk/phenowalk.py"
     --input_file "${SCRIPT_DIR}/sample_effects.tsv"
     --output_file "${OUTPUT_DIR}/sample_classified_${ONTOLOGY}.csv"
     --reasoning_file "${OUTPUT_DIR}/sample_reasoning_${ONTOLOGY}.json"
     --target_column TOXICOLOGICAL_EFFECT
-    --system_prompt_file "${REPO_ROOT}/toxvaldb/01.hipo/modules/00.hipo_toxvaldb/config/system_prompt_{MODE}.txt"
+    --system_prompt_file "${REPO_ROOT}/toxvaldb/01.phenowalk/modules/00.phenowalk_toxvaldb/config/system_prompt_{MODE}.txt"
     --context_ontology_file "${REPO_ROOT}/toxvaldb/00.data_preparation/modules/02.prepare_ontologies/inputs/ontology_context/${ONTOLOGY}.txt"
     --ontology_embedding_db "${ONTOLOGY_DB}"
     --target_embedding_db "${OUTPUT_DIR}/sample_effects_embeddings.db"
@@ -124,6 +124,6 @@ if [ -n "${GLOBAL_DEFINITIONS_DB}" ] && [ -f "${GLOBAL_DEFINITIONS_DB}" ]; then
     CMD+=(--global_definitions_db "${GLOBAL_DEFINITIONS_DB}" --ontology_definitions)
 fi
 
-echo "3. Running HiPO example pipeline..."
+echo "3. Running PhenoWalk example pipeline..."
 exec "${CMD[@]}"
 

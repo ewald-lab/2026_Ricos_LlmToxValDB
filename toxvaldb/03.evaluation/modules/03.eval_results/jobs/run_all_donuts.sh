@@ -27,9 +27,9 @@ ontology_config mp || exit 1
 OUTPUT_DIR="${REPO_ROOT}/03.evaluation/modules/03.eval_results/outputs"
 MP_FIGURES_DIR="${OUTPUT_DIR}/mp"
 MODEL="Qwen3.6-35B-A3B-FP8"
-MP_INPUT="${REPO_ROOT}/01.hipo/modules/00.hipo_toxvaldb/outputs/ToxValDB_Classified_mp_${MODEL}.csv"
+MP_INPUT="${REPO_ROOT}/01.phenowalk/modules/00.phenowalk_toxvaldb/outputs/ToxValDB_Classified_mp_${MODEL}.csv"
 MP_OWL="${ONTOLOGY_FILE}"
-MP_JSON="${REPO_ROOT}/01.hipo/modules/00.hipo_toxvaldb/outputs/ToxValDB_Reasoning_mp_${MODEL}.json"
+MP_JSON="${REPO_ROOT}/01.phenowalk/modules/00.phenowalk_toxvaldb/outputs/ToxValDB_Reasoning_mp_${MODEL}.json"
 
 source "${REPO_ROOT}/03.evaluation/env-evaluation/bin/activate"
 

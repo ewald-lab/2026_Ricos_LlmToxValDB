@@ -11,13 +11,13 @@ from langchain_core.output_parsers import PydanticOutputParser
 from langchain_core.runnables import RunnableLambda
 from pydantic import BaseModel, Field
 
-_REPO_ROOT = next((p for p in Path(__file__).resolve().parents if (p / "HiPO" / "model").is_dir()), None)
+_REPO_ROOT = next((p for p in Path(__file__).resolve().parents if (p / "PhenoWalk" / "model").is_dir()), None)
 if _REPO_ROOT and str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-from HiPO.model.embeddings import EmbeddingModel
-from HiPO.model.llm import clean_llm_output
-from HiPO.model.reranker import CausalReranker
+from PhenoWalk.model.embeddings import EmbeddingModel
+from PhenoWalk.model.llm import clean_llm_output
+from PhenoWalk.model.reranker import CausalReranker
 from .ontology import OntologyTree
 
 

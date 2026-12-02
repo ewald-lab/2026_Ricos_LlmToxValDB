@@ -16,7 +16,7 @@
 # The ontology is any id in toxvaldb/config/ontologies.json (default: mp).
 # To map several ontologies, submit the job as an array without the ontology
 # argument: each task takes the registry entry at its index, e.g.
-#   sbatch --array=0-13 00.hipo_toxvaldb.sh <host> [model] [port]
+#   sbatch --array=0-13 00.phenowalk_toxvaldb.sh <host> [model] [port]
 # runs the 14 ontologies the registry has today. The job log prints the index
 # map, and an index past the end of the registry stops the task.
 ENDPOINT="${1:-}"
@@ -34,18 +34,18 @@ fi
 
 CURRENT_DIR="${SLURM_SUBMIT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
 REPO_ROOT="$CURRENT_DIR"
-while [ "$REPO_ROOT" != "/" ] && [ ! -d "$REPO_ROOT/HiPO" ]; do
+while [ "$REPO_ROOT" != "/" ] && [ ! -d "$REPO_ROOT/PhenoWalk" ]; do
     REPO_ROOT="$(cd "$REPO_ROOT/.." && pwd)"
 done
 
-if [ ! -d "$REPO_ROOT/HiPO" ]; then
-    echo "Error: Could not locate repository root containing HiPO directory."
+if [ ! -d "$REPO_ROOT/PhenoWalk" ]; then
+    echo "Error: Could not locate repository root containing PhenoWalk directory."
     exit 1
 fi
 
 export TOXVALDB_ROOT="${REPO_ROOT}/toxvaldb"
-HIPO_DIR="${REPO_ROOT}/HiPO"
-MODULE_ROOT="${TOXVALDB_ROOT}/01.hipo/modules/00.hipo_toxvaldb"
+PHENOWALK_DIR="${REPO_ROOT}/PhenoWalk"
+MODULE_ROOT="${TOXVALDB_ROOT}/01.phenowalk/modules/00.phenowalk_toxvaldb"
 
 source "${TOXVALDB_ROOT}/cluster_env.sh"
 BASE_URL="$(resolve_base_url "${ENDPOINT}" "${PORT}")"
@@ -85,13 +85,13 @@ export HF_HOME="${HF_HOME:-${HOME}/.cache/huggingface}"
 
 setup_cluster_env cuda/12.8.0 gcc
 
-VENV_DIR="${TOXVALDB_ROOT}/01.hipo/env-text-to-onto"
+VENV_DIR="${TOXVALDB_ROOT}/01.phenowalk/env-text-to-onto"
 source "${VENV_DIR}/bin/activate"
 
 mkdir -p "${MODULE_ROOT}/jobs/logs"
 mkdir -p "${MODULE_ROOT}/outputs"
 
-"${VENV_DIR}/bin/python" "${HIPO_DIR}/hipo.py" \
+"${VENV_DIR}/bin/python" "${PHENOWALK_DIR}/phenowalk.py" \
     --input_file "${TOXVALDB_ROOT}/00.data_preparation/modules/01.preprocess_toxvaldb/outputs/ToxValDB_v9.7.0_Cleaned_03.tsv" \
     --output_file "${MODULE_ROOT}/outputs/ToxValDB_Classified_${ONTOLOGY}_${MODEL}.csv" \
     --reasoning_file "${MODULE_ROOT}/outputs/ToxValDB_Reasoning_${ONTOLOGY}_${MODEL}.json" \

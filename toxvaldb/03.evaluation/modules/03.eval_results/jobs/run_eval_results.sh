@@ -41,7 +41,7 @@ ROOT_TERM="${ONTOLOGY_ROOT_TERM}"
 TREE_MIN_CASE="${ONTOLOGY_TREE_MIN_CASES}"
 OWL_FILE="${ONTOLOGY_FILE}"
 
-MAPPING_DIR="${MAPPING_DIR:-${REPO_ROOT}/01.hipo/modules/00.hipo_toxvaldb/outputs}"
+MAPPING_DIR="${MAPPING_DIR:-${REPO_ROOT}/01.phenowalk/modules/00.phenowalk_toxvaldb/outputs}"
 OUTPUT_DIR="${OUTPUT_DIR:-${REPO_ROOT}/03.evaluation/modules/03.eval_results/outputs}"
 INPUT_FILE="${MAPPING_DIR}/ToxValDB_Classified_${ONTOLOGY}_Qwen3.6-35B-A3B-FP8.csv"
 JSON_FILE="${MAPPING_DIR}/ToxValDB_Reasoning_${ONTOLOGY}_Qwen3.6-35B-A3B-FP8.json"

@@ -377,8 +377,8 @@ def main() -> None:
         no_inner = ont["no_inner_donut"]
         inner_labels = ont["inner_labels"]
 
-        json_file = (args.repo_root / "01.hipo" / "modules"
-                     / "00.hipo_toxvaldb" / "outputs"
+        json_file = (args.repo_root / "01.phenowalk" / "modules"
+                     / "00.phenowalk_toxvaldb" / "outputs"
                      / f"ToxValDB_Reasoning_{name}_{MODEL}.json")
         db_file = (args.repo_root / "00.data_preparation" / "modules"
                    / "02.prepare_ontologies" / "outputs" / "qwen" / f"{name}.db")
