@@ -1,6 +1,8 @@
 <p align="center">
-  <img src="assets/PhenoWalk-logo.png" alt="PhenoWalk Logo" width="560" />
+  <img src="assets/PhenoWalk-logo.png" alt="PhenoWalk Logo" width="720" />
 </p>
+
+---
 
 This repository provides **PhenoWalk**, a hierarchy-aware phenotype-to-ontology mapping framework designed to translate free-text phenotypic descriptions into standardized biomedical ontology terms.
 
