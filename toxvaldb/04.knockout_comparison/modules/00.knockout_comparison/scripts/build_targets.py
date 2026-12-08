@@ -172,6 +172,11 @@ def load_mechanisms(args: argparse.Namespace, xref: pd.DataFrame) -> pd.DataFram
         if args.open_targets_moa:
             electronic = load_open_targets(args.open_targets_moa, args.open_targets_target, args.open_targets_release)
             parents = load_parents(conn, sorted(electronic["recorded_on_chembl_id"].unique()))
+            # A molecule this ChEMBL release does not hold has no parent to join on
+            absent = ~electronic["recorded_on_chembl_id"].isin(parents["chembl_id"])
+            print(f"Open Targets: {len(electronic):,} electronic (molecule, gene) rows, "
+                  f"{electronic['recorded_on_chembl_id'].nunique():,} molecules; {absent.sum():,} rows dropped, "
+                  f"{electronic.loc[absent, 'recorded_on_chembl_id'].nunique():,} molecules not in {version}", flush=True)
             electronic = electronic.merge(parents[["chembl_id", "parent_chembl_id"]],
                                           left_on="recorded_on_chembl_id", right_on="chembl_id").drop(columns="chembl_id")
             action_class = dict(conn.execute("SELECT action_type, parent_type FROM action_type"))
