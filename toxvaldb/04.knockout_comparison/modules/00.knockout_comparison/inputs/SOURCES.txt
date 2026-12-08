@@ -1,0 +1,8 @@
+2026-12-08  impc_genotype_phenotype_25.0.csv.gz  https://ftp.ebi.ac.uk/pub/databases/impc/all-data-releases/release-25.0/results/genotype-phenotype-assertions-ALL.csv.gz
+2026-12-08  unichem_chembl_comptox.txt.gz  https://ftp.ebi.ac.uk/pub/databases/chembl/UniChem/data/wholeSourceMapping/src_id1/src1src32.txt.gz
+2026-12-08  mgi_hmd_human_phenotype.rpt  https://www.informatics.jax.org/downloads/reports/HMD_HumanPhenotype.rpt
+2026-12-08  mgi_MGI_GenePheno.rpt  https://www.informatics.jax.org/downloads/reports/MGI_GenePheno.rpt
+2026-12-08  mgi_MGI_PhenotypicAllele.rpt  https://www.informatics.jax.org/downloads/reports/MGI_PhenotypicAllele.rpt
+2026-12-08  opentargets_26.12_drug_mechanism_of_action.parquet  https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/26.12/output/drug_mechanism_of_action/00000000.parquet
+2026-12-08  opentargets_26.12_target.parquet  https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/26.12/output/target/00000000.parquet
+2026-12-08  chembl_37_sqlite.tar.gz  https://ftp.ebi.ac.uk/pub/databases/chembl/ChEMBLdb/releases/chembl_37/chembl_37_sqlite.tar.gz

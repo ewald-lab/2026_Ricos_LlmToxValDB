@@ -2,7 +2,7 @@
 
 This directory contains the end-to-end reference implementation of the **PhenoWalk** framework applied to the curation, standardization, and evaluation of toxicological effect descriptions in **ToxValDB**.
 
-The pipeline is organized into four sequential stages (`00` to `03`), each designed to be modular and reproducible.
+The pipeline is organized into five sequential stages (`00` to `04`), each designed to be modular and reproducible.
 
 ---
 
@@ -40,6 +40,12 @@ Comprehensive computational benchmarking, agreement analysis, and downstream vis
 
 ---
 
+### `04.knockout_comparison/`
+Biological validation of the MP mapping against mouse knockouts.
+- **`00.knockout_comparison`**: Compares the MP phenotype profile of each chemical (rodent ToxValDB studies) with the profile of each mouse knockout gene (IMPC, and MGI's literature curation), and tests whether a drug resembles the knockout of its own target more than chance. Drug targets come from ChEMBL's manually curated mechanisms and from the mechanisms Open Targets infers electronically; results are reported with and without the electronic ones. `inputs/download_inputs.sh` fetches the external sources, pinned in `inputs/releases.sh`.
+
+---
+
 ### `config/`
 Central registry of the ontologies the pipeline can run on, with one accessor per language.
 - **`ontologies.json`**: Per-ontology source (local snapshot or URL), rdflib format, root class, tree threshold and database location, plus the canonical order and the named groups that jobs select.
@@ -50,7 +56,7 @@ Central registry of the ontologies the pipeline can run on, with one accessor pe
 
 ## Environment Setup
 
-Each of the four main stages maintains an independent, isolated Python environment managed by [uv](https://docs.astral.sh/uv/) to ensure reproducible dependencies and clean separation of concerns.
+Each of the five main stages maintains an independent, isolated Python environment managed by [uv](https://docs.astral.sh/uv/) to ensure reproducible dependencies and clean separation of concerns.
 
 To set up and activate the virtual environment for any stage:
 
@@ -69,5 +75,6 @@ source env-<name>/bin/activate
 | `01.phenowalk/` | `install_env.sh` | `env-text-to-onto` |
 | `02.expert_annotation/` | `install_env.sh` | `env-expert-annot` |
 | `03.evaluation/` | `install_env.sh` | `env-evaluation` |
+| `04.knockout_comparison/` | `install_env.sh` | `env-knockout` |
 
 All Slurm jobs in each module automatically activate their respective `env-<name>` environment upon execution.
