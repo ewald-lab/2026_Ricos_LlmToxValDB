@@ -39,6 +39,12 @@ t = pd.read_parquet(out / "chemical_targets.parquet")
 print(f"chemical_targets: {len(t):,} rows, {t.DTXSID.nunique()} chemicals, {t.mouse_symbol.nunique()} mouse genes")
 bad = (~t.curation.isin(["manual", "electronic"])).sum()
 report("curation is manual or electronic", bad, len(t))
+# Open Targets infers a mechanism only for a drug ChEMBL has none for, so the
+# electronic rows can only add chemicals to the manual set, never targets to
+# a chemical already in it
+manual_chemicals = set(t.loc[t.curation == "manual", "DTXSID"])
+bad = t[t.curation == "electronic"].DTXSID.isin(manual_chemicals).sum()
+report("electronic: chemical has no manual mechanism", bad, (t.curation == "electronic").sum())
 
 with gzip.open(args.unichem, "rt") as h:
     uni = pd.read_csv(h, sep="\t", header=0, names=["chembl_id", "DTXSID"], dtype=str)

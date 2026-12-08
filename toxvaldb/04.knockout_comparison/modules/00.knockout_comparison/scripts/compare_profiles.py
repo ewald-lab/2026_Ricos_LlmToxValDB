@@ -39,6 +39,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import zlib
 from pathlib import Path
 
 import networkx as nx
@@ -58,7 +59,6 @@ ACTION_TYPE_GROUPS = {
 }
 
 # Target sets the validation is run on, by the curation of their mechanisms.
-# The manual set comes first, so its shuffles do not depend on the other.
 TARGET_SETS = {
     "manual": ["manual"],
     "manual+electronic": ["manual", "electronic"],
@@ -298,7 +298,6 @@ def permutation_null(recovery: pd.DataFrame, sim: np.ndarray, chems: list[str], 
         p-values; and, keyed by draws_key, '<key>__null' (n_perm x [auroc,
         best]) and '<key>__observed' (per-chemical mean target percentile).
     """
-    rng = np.random.default_rng(seed)
     chem_idx = {c: i for i, c in enumerate(chems)}
     gene_idx = {g: i for i, g in enumerate(genes)}
     single = recovery[recovery["target_type"] == "SINGLE PROTEIN"]
@@ -306,7 +305,6 @@ def permutation_null(recovery: pd.DataFrame, sim: np.ndarray, chems: list[str], 
     for action_class, group in recovery.groupby("action_class"):
         groups.append((action_class, "any", group))
         groups.append((action_class, "single protein", group[group["target_type"] == "SINGLE PROTEIN"]))
-    # Appended last, so the groups above draw the same shuffles as before
     for action, action_types in ACTION_TYPE_GROUPS.items():
         group = recovery[recovery["action_type"].isin(action_types)]
         groups.append((action, "any", group))
@@ -326,6 +324,10 @@ def permutation_null(recovery: pd.DataFrame, sim: np.ndarray, chems: list[str], 
             picked = [pct[i, target_lists[j]] for i, j in enumerate(assign)]
             return float(np.mean([p.mean() for p in picked])), float(np.mean([p.max() for p in picked]))
 
+        # One stream per group, seeded by the group alone: a group holding the
+        # same drugs in two target sets then gets the same shuffles, and its
+        # p-values do not move with the size of the groups tested before it.
+        rng = np.random.default_rng([seed, zlib.crc32(draws_key(action, target_types).encode())])
         auroc, best = stats(np.arange(len(keys)))
         null = np.array([stats(rng.permutation(len(keys))) for _ in range(n_perm)])
         key = draws_key(action, target_types, target_set)
