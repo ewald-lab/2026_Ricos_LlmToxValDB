@@ -1,0 +1,9 @@
+pandas>=2.0
+polars>=1.0
+pyarrow
+numpy
+scipy
+networkx
+rdflib
+matplotlib
+ipykernel

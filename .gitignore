@@ -229,3 +229,13 @@ expert_equivalence.txt
 toxvaldb/03.evaluation/modules/02.eval_llms/outputs/*/
 !toxvaldb/03.evaluation/modules/02.eval_llms/outputs/figures/
 !toxvaldb/03.evaluation/modules/02.eval_llms/outputs/figures/**
+
+# Knockout comparison - inputs are fetched by inputs/download_inputs.sh (~30GB
+# with ChEMBL); SOURCES.txt records when each source was taken. Of the outputs,
+# only figures are tracked
+toxvaldb/04.knockout_comparison/modules/00.knockout_comparison/inputs/*
+!toxvaldb/04.knockout_comparison/modules/00.knockout_comparison/inputs/download_inputs.sh
+!toxvaldb/04.knockout_comparison/modules/00.knockout_comparison/inputs/releases.sh
+!toxvaldb/04.knockout_comparison/modules/00.knockout_comparison/inputs/SOURCES.txt
+toxvaldb/04.knockout_comparison/modules/00.knockout_comparison/outputs/*
+!toxvaldb/04.knockout_comparison/modules/00.knockout_comparison/outputs/figures/
